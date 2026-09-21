@@ -20,7 +20,7 @@ const pageChecks = [
   },
 ];
 
-async function readText(path) {
+async function readPage(path) {
   const response = await fetch(BASE_URL + path, {
     redirect: 'follow',
     headers: {
@@ -32,17 +32,53 @@ async function readText(path) {
     throw new Error(path + ' returned HTTP ' + response.status);
   }
 
+  const cacheControl = response.headers.get('cache-control') || '';
+  if (!/(?:^|,)\s*no-store(?:,|$)/i.test(cacheControl)) {
+    throw new Error(path + ' Cache-Control must include no-store: ' + cacheControl);
+  }
+
   return response.text();
 }
 
+function getStaticAssetPaths(html) {
+  const paths = new Set();
+  const tagPattern = /<(?:link|script)\b[^>]*?\s(?:href|src)=["']([^"']+)["'][^>]*>/gi;
+
+  for (const match of html.matchAll(tagPattern)) {
+    const url = new URL(match[1], BASE_URL);
+    if (url.origin === new URL(BASE_URL).origin && url.pathname.startsWith('/_next/static/')) {
+      paths.add(url.pathname + url.search);
+    }
+  }
+
+  return [...paths];
+}
+
+async function verifyStaticAssets(html) {
+  for (const assetPath of getStaticAssetPaths(html)) {
+    const response = await fetch(BASE_URL + assetPath, {
+      headers: {
+        'user-agent': 'styna-production-smoke/1.0',
+      },
+    });
+    await response.body?.cancel();
+
+    if (!response.ok) {
+      throw new Error(assetPath + ' returned HTTP ' + response.status);
+    }
+  }
+}
+
 async function verifyPage(check) {
-  const html = await readText(check.path);
+  const html = await readPage(check.path);
 
   for (const expected of check.expected) {
     if (!html.includes(expected)) {
       throw new Error(check.path + ' is missing expected copy: ' + expected);
     }
   }
+
+  await verifyStaticAssets(html);
 
   console.log('PASS ' + check.path);
 }

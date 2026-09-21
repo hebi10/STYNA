@@ -150,3 +150,11 @@
 - 실제 Custom Token 발급까지 확인하려면 배포 후 `STYNA_SMOKE_DEMO_LOGIN=true` 환경으로 `npm run smoke:production`을 실행한다. 토큰 값 자체는 출력하지 않는다.
 - 배포 전 자동 품질 게이트는 `quality`, `rules`, demo-login false build, demo-login true build가 모두 성공해야 한다.
 - 실제 Firebase 배포는 인증된 Firebase CLI 세션이 있는 환경에서 `firebase use hebimall` 확인 후 `npm run deploy:firebase`로 수행한다.
+
+## 2026-09-21 HTML 캐시·정적 파일 일치 검증
+
+- Firebase Hosting이 Next.js의 정적 생성 HTML에 붙은 `s-maxage=31536000`을 오래 캐시하면, 새 배포의 해시된 CSS·JS와 이전 HTML이 섞여 화면이 깨질 수 있다.
+- `nextjsServer`는 `/_next/static/` 파일을 제외한 응답에 `private, no-cache, no-store, max-age=0, must-revalidate`를 먼저 설정한다. 해시 정적 파일의 immutable 캐시는 유지한다.
+- `npm run smoke:production`은 홈·로그인 HTML의 `no-store`와 해당 HTML이 참조하는 Next CSS·JS의 HTTP 200을 확인한다. 화면 문구 확인만으로 배포 성공을 판정하지 않는다.
+- 기존 CDN에 남은 장기 캐시 HTML은 코드 변경만으로 사라지지 않으므로, 운영 반영 시 Hosting·Functions를 같은 빌드로 배포한 뒤 기본 URL에서 smoke 검증을 다시 실행한다.
+- Hosting 재배포 시 `events/2026-publication/raw/**`와 `main/banner-drafts/**`는 `hosting.ignore`로 제외해 게시 전 이미지를 공개하지 않는다.

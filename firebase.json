@@ -11,7 +11,9 @@
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "events/2026-publication/raw/**",
+      "main/banner-drafts/**"
     ],
     "redirects": [
       {

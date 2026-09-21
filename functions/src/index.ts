@@ -8,6 +8,7 @@ import {
   type NextRuntimeConfig,
 } from "./config/nextRuntimeConfig";
 import { ALLOWED_WEB_ORIGINS } from "./config/httpPolicy";
+import { applyNextResponseCachePolicy } from "./utils/nextResponseCachePolicy";
 
 // ── 핸들러 ──
 export { points } from "./handlers/points";
@@ -52,6 +53,8 @@ export const nextjsServer = onRequest(
       res.status(204).send("");
       return;
     }
+
+    applyNextResponseCachePolicy(req.url, res);
 
     try {
       if (!prepared) {
