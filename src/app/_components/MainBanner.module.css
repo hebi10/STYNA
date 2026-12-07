@@ -87,22 +87,20 @@
   object-fit: cover;
 }
 
-.mobileBannerCard::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 48%, rgba(0, 0, 0, 0.54) 100%);
-  pointer-events: none;
+.mobileBannerCard {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.mobileBannerImageFrame {
+  position: relative;
 }
 
 .mobileBannerCopy {
-  position: absolute;
-  right: 1.25rem;
-  bottom: 1.4rem;
-  left: 1.25rem;
-  z-index: 2;
   display: grid;
-  gap: 0.38rem;
+  gap: 0.35rem;
+  padding: 0.875rem 1.25rem 1rem;
+  overflow-wrap: anywhere;
 }
 
 .mobileBannerCopy strong {
@@ -113,7 +111,7 @@
 }
 
 .mobileBannerCopy span {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 

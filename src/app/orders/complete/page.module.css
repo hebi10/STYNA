@@ -32,11 +32,6 @@
   color: var(--black);
 }
 
-.successIcon {
-  font-size: 4rem;
-  margin-bottom: 1rem;
-}
-
 .successTitle {
   font-size: 1.75rem;
   font-weight: bold;
@@ -219,60 +214,6 @@
   line-height: 1.5;
 }
 
-/* 로딩 및 처리 중 화면 */
-.loadingContainer,
-.processingContainer {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  min-height: 50vh;
-  padding: 3rem 2rem;
-  text-align: center;
-}
-
-.loadingSpinner {
-  width: 3rem;
-  height: 3rem;
-  border: 4px solid var(--line);
-  border-top: 4px solid var(--black);
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin: 1rem 0;
-}
-
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-.processingTitle {
-  font-size: 1.75rem;
-  font-weight: bold;
-  color: var(--black);
-  margin: 1rem 0 0.5rem 0;
-}
-
-.processingMessage {
-  font-size: 1.125rem;
-  color: var(--text-subtle);
-  margin: 0 0 2rem 0;
-}
-
-.processingMessage strong {
-  background-color: var(--surface-muted);
-  border: 1px solid var(--line);
-  padding: 0.25rem 0.5rem;
-  border-radius: var(--radius-md);
-  color: var(--black);
-}
-
-.processingNote {
-  font-size: 0.875rem;
-  color: var(--text-subtle);
-  margin: 1rem 0 0 0;
-}
-
 /* 개선된 액션 버튼들 */
 .actionButtons {
   padding: 2.5rem 2rem;
@@ -427,10 +368,6 @@
     padding: 2rem 1rem;
   }
 
-  .successIcon {
-    font-size: 3rem;
-  }
-
   .successTitle {
     font-size: 1.5rem;
   }
@@ -493,7 +430,6 @@
 .productImage,
 .addressCard,
 .addressName,
-.processingMessage strong,
 .primaryButton,
 .secondaryButton,
 .recommendButton {
@@ -506,10 +442,6 @@
 .noticeSection,
 .recommendSection {
   background-color: var(--surface-raised);
-}
-
-.successIcon {
-  font-size: 3rem;
 }
 
 .primaryButton,

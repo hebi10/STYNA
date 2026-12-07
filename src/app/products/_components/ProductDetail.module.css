@@ -65,6 +65,23 @@
   padding: var(--spacing-xs) 0;
 }
 
+.editorialLink {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.editorialLink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .thumbnail {
   position: relative;
   flex-shrink: 0;
@@ -196,6 +213,20 @@
 .optionLabel {
   font-weight: 600;
   color: var(--color-text-primary);
+}
+
+.optionError {
+  margin: 0;
+  color: var(--color-error);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.sizeButton:focus-visible,
+.colorButton:focus-visible,
+.quantityButton:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
 }
 
 .sizeOptions {
@@ -429,6 +460,10 @@
 
 .tabHeader:hover {
   color: var(--color-text-primary);
+}
+
+.detailTab {
+  scroll-margin-block-start: 7rem;
 }
 
 .tabHeader.active {

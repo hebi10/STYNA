@@ -1,4 +1,4 @@
- "use client";
+"use client";
 
 import { publishFeedback } from '@/shared/utils/feedback';
 import { useState, useEffect, useMemo, useRef } from "react";
@@ -14,7 +14,7 @@ import { OrderService } from "@/shared/services/orderService";
 import { db } from "@/shared/libs/firebase/firebase";
 import { usePointBalance } from "@/shared/hooks/usePoint";
 import { useAvailableOrderCoupons } from "@/shared/hooks/useAvailableOrderCoupons";
-import { buildDemoDataNotice } from "@/shared/constants/commercePolicy";
+import { COMMERCE_POLICY } from "@/shared/constants/commercePolicy";
 import { calculateOrderPreview, getCouponAvailability } from "@/shared/utils/orderPricing";
 import { refreshPostPurchaseState } from "@/shared/utils/postPurchaseSync";
 import { CheckoutDraft, parseCheckoutDraft } from "./checkoutDraft";
@@ -68,12 +68,12 @@ export default function CheckoutPage() {
     zipCode: "",
   });
   const [manualAddressErrors, setManualAddressErrors] = useState<ManualDeliveryAddressErrors>({});
-  const [saveManualAddress, setSaveManualAddress] = useState(true);
+  const [saveManualAddress, setSaveManualAddress] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<(typeof paymentMethods)[number]["value"]>("card");
   const [usePoints, setUsePoints] = useState<number>(0);
   const [isProcessing, setIsProcessing] = useState(false);
   const [completedOrderId, setCompletedOrderId] = useState<string | null>(null);
-  const [agreeTerms, setAgreeTerms] = useState(false);
+  const [agreesToDemoOrder, setAgreesToDemoOrder] = useState(false);
   const [checkoutRecoveryReason, setCheckoutRecoveryReason] = useState<string | null>(null);
   const submissionLockRef = useRef(false);
 
@@ -212,7 +212,7 @@ export default function CheckoutPage() {
       return;
     }
 
-    if (!user || !orderData || !agreeTerms) {
+    if (!user || !orderData || !agreesToDemoOrder) {
       publishFeedback({ message: "필수 정보를 입력해주세요.", tone: 'error' });
       return;
     }
@@ -340,19 +340,19 @@ export default function CheckoutPage() {
     return (
       <div className={styles.container}>
         <PageHeader
-          title="주문/결제"
+          title="데모 주문서"
           description="주문 정보를 다시 확인해주세요"
           breadcrumb={[
             { label: "홈", href: "/" },
             { label: "장바구니", href: "/orders/cart" },
-            { label: "주문/결제" },
+            { label: "데모 주문서" },
           ]}
         />
         <div className={styles.content}>
           <AsyncStatePanel
             kind="error"
             title="주문 정보를 불러올 수 없습니다"
-            description="장바구니에서 주문할 상품을 다시 선택하면 결제를 이어갈 수 있습니다."
+            description="장바구니에서 주문할 상품을 다시 선택하면 데모 주문을 이어갈 수 있습니다."
             primaryAction={{ label: "장바구니로 돌아가기", href: "/orders/cart" }}
           />
         </div>
@@ -373,12 +373,12 @@ export default function CheckoutPage() {
   return (
     <div className={styles.container}>
       <PageHeader
-        title="주문/결제"
-        description="주문 상품과 배송 정보를 확인하고 결제를 진행하세요"
+        title="데모 주문서"
+        description="상품과 배송 정보를 확인하고 데모 주문을 기록하세요."
         breadcrumb={[
           { label: "홈", href: "/" },
           { label: "장바구니", href: "/orders/cart" },
-          { label: "주문/결제" },
+          { label: "데모 주문서" },
         ]}
       />
       <div className={styles.content}>
@@ -402,8 +402,11 @@ export default function CheckoutPage() {
               </div>
             </section>
 
-            <section className={styles.section}>
-              <h3 className={styles.sectionTitle}>배송 주소</h3>
+            <section className={styles.section} aria-labelledby="checkout-address-title" aria-describedby="checkout-address-notice">
+              <h3 id="checkout-address-title" className={styles.sectionTitle}>배송 주소</h3>
+              <p id="checkout-address-notice" className={styles.paymentNotice}>
+                배송지 정보는 주문 내역과 함께 {COMMERCE_POLICY.demo.dataStore}에 저장됩니다. 내 배송지에 추가하는 것은 선택 사항입니다.
+              </p>
               <div className={styles.addressList}>
                 {addresses.map((address) => (
                   <label key={address.id} className={styles.addressOption}>
@@ -509,7 +512,7 @@ export default function CheckoutPage() {
                         checked={saveManualAddress}
                         onChange={(event) => setSaveManualAddress(event.target.checked)}
                       />
-                      <span>입력한 배송지 저장하기</span>
+                      <span>입력한 배송지를 내 배송지에 추가</span>
                     </label>
                   </div>
                 )}
@@ -517,9 +520,9 @@ export default function CheckoutPage() {
             </section>
 
             <section className={styles.section}>
-              <h3 className={styles.sectionTitle}>결제 방식</h3>
+              <h3 className={styles.sectionTitle}>결제 방식 (데모)</h3>
               <p className={styles.paymentNotice}>
-                {buildDemoDataNotice()}
+                선택한 결제 방식은 데모 주문 기록에만 사용합니다.
               </p>
               <div className={styles.paymentMethods}>
                 {paymentMethods.map((method) => (
@@ -591,7 +594,7 @@ export default function CheckoutPage() {
                 <div className={styles.pointInfo}>
                   <span>가용 포인트: {pointBalance.toLocaleString()}원</span>
                   <span className={styles.pointNote}>
-                    보유 포인트와 쿠폰·배송비 적용 후 포인트 사용 전 결제 예정 금액 중 작은 금액까지 사용할 수 있습니다. (최대 {maxUsablePoints.toLocaleString()}원)
+                    보유 포인트와 쿠폰·배송비 적용 후 포인트 사용 전 주문 금액 중 작은 금액까지 사용할 수 있습니다. (최대 {maxUsablePoints.toLocaleString()}원)
                   </span>
                 </div>
                 <div className={styles.pointInput}>
@@ -611,7 +614,7 @@ export default function CheckoutPage() {
 
           <aside className={styles.paymentSummary}>
             <div className={styles.summaryContent}>
-              <h3 className={styles.summaryTitle}>최종 금액</h3>
+              <h3 className={styles.summaryTitle}>주문 요약</h3>
               <div className={styles.summaryItems}>
                 <div className={styles.summaryItem}>
                   <span>상품 금액</span>
@@ -637,7 +640,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className={styles.summaryDivider} />
                 <div className={styles.totalAmount}>
-                  <span>최종 결제금액</span>
+                  <span>데모 주문 금액</span>
                   <span>{finalAmount.toLocaleString()}원</span>
                 </div>
               </div>
@@ -645,32 +648,36 @@ export default function CheckoutPage() {
               <label className={styles.termsCheck}>
                 <input
                   type="checkbox"
-                  checked={agreeTerms}
-                  onChange={(event) => setAgreeTerms(event.target.checked)}
+                  checked={agreesToDemoOrder}
+                  onChange={(event) => setAgreesToDemoOrder(event.target.checked)}
                 />
-                <span>결제 진행 동의</span>
+                <span>데모 주문 기록에 동의합니다</span>
               </label>
 
+              <p id="checkout-submit-notice" className={styles.paymentNotice}>
+                실제 결제·배송 없이 데모 주문만 기록합니다.
+              </p>
               <button
                 className={styles.checkoutButton}
                 onClick={handleCompleteOrder}
+                aria-describedby="checkout-submit-notice"
                 disabled={
-                  !agreeTerms
+                  !agreesToDemoOrder
                   || isProcessing
                   || Boolean(completedOrderId)
                   || Boolean(couponSelectionMessage)
                 }
               >
                 {completedOrderId
-                  ? "주문 접수 완료"
+                  ? "데모 주문 기록 완료"
                   : isProcessing
-                    ? "주문 처리 중..."
-                    : `${finalAmount.toLocaleString()}원 주문 접수하기`}
+                    ? "데모 주문 기록 중..."
+                    : "데모 주문 기록하기"}
               </button>
 
               {completedOrderId && (
                 <div role="status" className={styles.paymentNotice}>
-                  <p>주문 접수가 완료되었습니다. 화면이 이동하지 않으면 아래 링크를 이용해주세요.</p>
+                  <p>데모 주문이 기록되었습니다. 화면이 이동하지 않으면 아래 링크를 이용해주세요.</p>
                   <Link href={`/orders/complete?orderId=${encodeURIComponent(completedOrderId)}`}>
                     주문 완료 화면으로 이동
                   </Link>

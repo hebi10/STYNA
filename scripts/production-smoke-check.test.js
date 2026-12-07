@@ -33,7 +33,7 @@ async function withFixtureServer(options, test) {
     if (req.url === '/auth/login') {
       res.setHeader('Cache-Control', 'no-store, max-age=0');
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      res.end('<html><head></head><body>PORTFOLIO DEMO 일반 사용자 체험 관리자 페이지 체험</body></html>');
+      res.end('<html><head></head><body>체험 모드로 바로 둘러보기 일반 사용자 체험 관리자 페이지 체험</body></html>');
       return;
     }
     if (req.url === '/_next/static/css/home.css' && options.missingCss) {
@@ -59,6 +59,15 @@ async function withFixtureServer(options, test) {
 }
 
 describe('production smoke 정적 파일·HTML 캐시 계약', () => {
+  it('현재 로그인 문구와 필요한 정적 파일을 갖춘 배포는 통과한다', async () => {
+    await withFixtureServer({}, async (baseUrl) => {
+      const result = await runSmoke(baseUrl);
+
+      expect(result.stderr).toBe('');
+      expect(result.code).toBe(0);
+    });
+  });
+
   it('페이지에 필요한 CSS가 404이면 실패한다', async () => {
     await withFixtureServer({ missingCss: true }, async (baseUrl) => {
       const result = await runSmoke(baseUrl);

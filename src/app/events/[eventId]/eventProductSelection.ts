@@ -1,6 +1,7 @@
 import { ProductService } from '@/shared/services/productService';
 import { Event, EventUiVariant } from '@/shared/types/event';
 import { Product } from '@/shared/types/product';
+import { isValidFirestoreDocumentId } from '@/shared/utils/firestoreDocumentId';
 
 export interface EventProductSectionMeta {
   title: string;
@@ -136,7 +137,10 @@ export const loadEventProducts = async ({
 }: LoadEventProductsOptions): Promise<Product[]> => {
   const limit = normalizeProductLimit(requestedLimit);
   const products: Product[] = [];
-  const explicitProductIds = event.targetProducts ?? [];
+  const featuredProductIds = Array.isArray(event.featuredProductIds)
+    ? [...new Set(event.featuredProductIds.filter(isValidFirestoreDocumentId))]
+    : undefined;
+  const explicitProductIds = featuredProductIds ?? event.targetProducts ?? [];
 
   if (explicitProductIds.length > 0 && products.length < limit) {
     const explicitProductResults = await Promise.allSettled(
@@ -147,6 +151,10 @@ export const loadEventProducts = async ({
     );
 
     appendUnique(products, explicitProducts, limit);
+  }
+
+  if (featuredProductIds !== undefined) {
+    return products;
   }
 
   const targetCategories = (event.targetCategories ?? [])

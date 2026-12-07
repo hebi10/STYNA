@@ -1,7 +1,7 @@
 'use client';
 
 import { publishFeedback } from '@/shared/utils/feedback';
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Product } from '@/shared/types/product';
@@ -14,6 +14,7 @@ import {
   useWishlistActivity,
 } from '@/shared/hooks/useUserActivityQueries';
 import { getProductColorValue } from '@/shared/utils/productColor';
+import type { DemoProductReviews } from '@/shared/utils/demoProductReviews';
 import {
   formatProductOptionValue,
   hasSizeMeasurements,
@@ -28,6 +29,8 @@ import {
 } from '@/shared/utils/productIntent';
 import Button from '@/app/_components/Button';
 import ProductCard from './ProductCard';
+import ProductDetailEditorial from './ProductDetailEditorial';
+import type { ProductEditorialStory } from './productEditorialTypes';
 import ProductReviews from './ProductReviews';
 import { QnAService } from '@/shared/services/qnaService';
 import { PublicQnA } from '@/shared/types/qna';
@@ -35,15 +38,24 @@ import styles from './ProductDetail.module.css';
 
 interface Props {
   product: Product;
+  editorialStory?: ProductEditorialStory;
+  demoReviews?: DemoProductReviews;
 }
 
 type ProductDetailTab = 'detail' | 'size' | 'review' | 'qna';
 const PRODUCT_DETAIL_TABS: ProductDetailTab[] = ['detail', 'size', 'review', 'qna'];
 
-export default function ProductDetailClient({ product }: Props) {
+const PURCHASE_OPTION_ERRORS = {
+  size: '사이즈를 선택해 주세요.',
+  color: '색상을 선택해 주세요.',
+  quantity: '재고가 부족합니다. 수량을 확인해 주세요.',
+};
+type PurchaseOption = keyof typeof PURCHASE_OPTION_ERRORS;
+
+export default function ProductDetailClient({ product, editorialStory, demoReviews }: Props) {
   const router = useRouter();
   const { user } = useAuth();
-  const { reviewSummaryByProductId, loadReviewSummary } = useReview();
+  const { reviewSummaryByProductId, loadReviewSummary, productReviews, error: reviewListError } = useReview();
   const { wishlistItems, addToWishlist, removeFromWishlist } = useWishlistActivity();
   const { addRecentProduct } = useRecentProductTracking();
   const { data: relatedProducts = [] } = useRelatedProducts(product.id, 4);
@@ -91,7 +103,12 @@ export default function ProductDetailClient({ product }: Props) {
   }, [product.id]);
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState<ProductDetailTab>('detail');
-  const [optionError, setOptionError] = useState<string | null>(null);
+  const [optionError, setOptionError] = useState<PurchaseOption | null>(null);
+  const optionId = useId();
+  const optionErrorId = `${optionId}-error`;
+  const firstSizeButtonRef = useRef<HTMLButtonElement>(null);
+  const firstColorButtonRef = useRef<HTMLButtonElement>(null);
+  const decreaseQuantityButtonRef = useRef<HTMLButtonElement>(null);
   const tabRefs = useRef<Record<ProductDetailTab, HTMLButtonElement | null>>({
     detail: null,
     size: null,
@@ -121,6 +138,13 @@ export default function ProductDetailClient({ product }: Props) {
     status: 'loading' as const,
     summary: null,
   };
+  const demoReviewSummary = demoReviews && reviewSummaryState.status === 'ready'
+    && reviewSummaryState.summary?.totalReviews === 0
+    && !reviewListError
+    && !productReviews.some((review) => review.productId === product.id)
+    ? demoReviews.summary
+    : undefined;
+  const displayedReviewSummary = demoReviewSummary ?? reviewSummaryState.summary;
 
   useEffect(() => {
     void loadReviewSummary(product.id);
@@ -181,9 +205,10 @@ export default function ProductDetailClient({ product }: Props) {
     saveProductIntent(sessionStorage, {
       action,
       productId: product.id,
+      productName: product.name,
       pathname: currentUrl.pathname,
-      size: selectedSize,
-      color: selectedColor,
+      size: product.sizes?.length ? selectedSize : '',
+      color: product.colors?.length ? selectedColor : '',
       quantity,
     }, Date.now());
 
@@ -268,84 +293,49 @@ export default function ProductDetailClient({ product }: Props) {
     }
   }, [addToWishlist, isWishlisted, product.id, user]);
 
-  const handleAddToCart = async () => {
-    // 로그인 확인
-    if (!user) {
-      publishFeedback('로그인이 필요합니다.');
-      redirectToLoginWithIntent('cart');
-      return;
-    }
-
-    setOptionError(null);
-
-    // 옵션 선택 확인 (사이즈나 색상이 있는 경우에만)
-    const hasSizes = product.sizes && product.sizes.length > 0;
-    const hasColors = product.colors && product.colors.length > 0;
-    
-    if (hasSizes && !selectedSize) {
-      setOptionError('사이즈를 선택해주세요.');
-      return;
-    }
-    
-    if (hasColors && !selectedColor) {
-      setOptionError('색상을 선택해주세요.');
-      return;
-    }
-
-    // 재고 확인
-    if (!inStock || quantity > product.stock) {
-      setOptionError('재고가 부족합니다.');
-      return;
-    }
-
-    await executeAddToCart({
-      action: 'cart',
-      productId: product.id,
-      pathname: window.location.pathname,
-      size: selectedSize || '',
-      color: selectedColor || '',
-      quantity,
-    });
+  const showPurchaseOptionError = (option: PurchaseOption, button: HTMLButtonElement | null) => {
+    setOptionError(option);
+    button?.focus({ preventScroll: true });
+    button?.scrollIntoView?.({ block: 'center' });
   };
 
-  const handleBuyNow = () => {
-    // 로그인 확인
-    if (!user) {
-      publishFeedback('로그인이 필요합니다.');
-      redirectToLoginWithIntent('buy');
+  const handlePurchaseAction = (action: 'cart' | 'buy') => {
+    if (product.sizes?.length && (!selectedSize || !product.sizes.includes(selectedSize))) {
+      showPurchaseOptionError('size', firstSizeButtonRef.current);
+      return;
+    }
+
+    if (product.colors?.length && (!selectedColor || !product.colors.includes(selectedColor))) {
+      showPurchaseOptionError('color', firstColorButtonRef.current);
+      return;
+    }
+
+    if (!inStock || quantity > product.stock) {
+      showPurchaseOptionError('quantity', decreaseQuantityButtonRef.current);
       return;
     }
 
     setOptionError(null);
 
-    // 옵션 선택 확인 (사이즈나 색상이 있는 경우에만)
-    const hasSizes = product.sizes && product.sizes.length > 0;
-    const hasColors = product.colors && product.colors.length > 0;
-    
-    if (hasSizes && !selectedSize) {
-      setOptionError('사이즈를 선택해주세요.');
-      return;
-    }
-    
-    if (hasColors && !selectedColor) {
-      setOptionError('색상을 선택해주세요.');
+    if (!user) {
+      redirectToLoginWithIntent(action);
       return;
     }
 
-    // 재고 확인
-    if (!inStock || quantity > product.stock) {
-      setOptionError('재고가 부족합니다.');
-      return;
-    }
-
-    executeBuyNow({
-      action: 'buy',
+    const intent: ProductIntentDraft = {
+      action,
       productId: product.id,
       pathname: window.location.pathname,
-      size: selectedSize || '',
-      color: selectedColor || '',
+      size: product.sizes?.length ? selectedSize : '',
+      color: product.colors?.length ? selectedColor : '',
       quantity,
-    });
+    };
+
+    if (action === 'cart') {
+      void executeAddToCart(intent);
+    } else {
+      executeBuyNow(intent);
+    }
   };
 
   // 찜하기 토글
@@ -387,7 +377,7 @@ export default function ProductDetailClient({ product }: Props) {
   const hasRegisteredSizeMeasurements = hasSizeMeasurements(sizeMeasurements);
 
   const reviewLabel = reviewSummaryState.status === 'ready'
-    ? `리뷰 (${reviewSummaryState.summary?.totalReviews ?? 0})`
+    ? `리뷰 (${displayedReviewSummary?.totalReviews ?? 0})`
     : reviewSummaryState.status === 'error' ? '리뷰 정보 확인 필요' : '리뷰 확인 중';
 
   const handleTabKeyDown = (
@@ -523,6 +513,15 @@ export default function ProductDetailClient({ product }: Props) {
               )
             ))}
           </div>
+          {editorialStory && (
+            <a
+              className={styles.editorialLink}
+              href="#product-tab-detail"
+              onClick={() => setActiveTab('detail')}
+            >
+              착용컷과 상품 디테일 보기
+            </a>
+          )}
         </div>
 
         <div className={styles.infoSection}>
@@ -532,14 +531,14 @@ export default function ProductDetailClient({ product }: Props) {
           <div className={styles.rating}>
             <div className={styles.stars}>
               {Array.from({ length: 5 }, (_, i) => (
-                <span key={i} className={i < Math.floor(reviewSummaryState.summary?.averageRating ?? 0) ? styles.filled : styles.empty}>
+                <span key={i} className={i < Math.floor(displayedReviewSummary?.averageRating ?? 0) ? styles.filled : styles.empty}>
                   ★
                 </span>
               ))}
             </div>
             <span className={styles.ratingText}>
               {reviewSummaryState.status === 'ready'
-                ? `${reviewSummaryState.summary?.averageRating ?? 0} (${reviewSummaryState.summary?.totalReviews ?? 0}개 리뷰)`
+                ? `${displayedReviewSummary?.averageRating ?? 0} (${displayedReviewSummary?.totalReviews ?? 0}개 리뷰)`
                 : reviewLabel}
             </span>
           </div>
@@ -577,12 +576,21 @@ export default function ProductDetailClient({ product }: Props) {
           <div className={styles.options}>
             {/* 사이즈 선택 - 사이즈가 있을 때만 표시 */}
             {product.sizes && product.sizes.length > 0 && (
-              <div className={styles.optionGroup}>
-                <label className={styles.optionLabel}>사이즈</label>
+              <div
+                className={styles.optionGroup}
+                role="group"
+                aria-labelledby={`${optionId}-size`}
+                aria-describedby={optionError === 'size' ? optionErrorId : undefined}
+              >
+                <span id={`${optionId}-size`} className={styles.optionLabel}>사이즈</span>
+                {optionError === 'size' && (
+                  <p id={optionErrorId} className={styles.optionError} role="alert">{PURCHASE_OPTION_ERRORS.size}</p>
+                )}
                 <div className={styles.sizeOptions}>
-                  {product.sizes.map((size) => (
+                  {product.sizes.map((size, index) => (
                     <button
                       key={size}
+                      ref={index === 0 ? firstSizeButtonRef : undefined}
                       className={`${styles.sizeButton} ${selectedSize === size ? styles.selected : ''}`}
                       aria-pressed={selectedSize === size}
                       onClick={() => {
@@ -600,12 +608,21 @@ export default function ProductDetailClient({ product }: Props) {
 
             {/* 색상 선택 - 색상이 있을 때만 표시 */}
             {product.colors && product.colors.length > 0 && (
-              <div className={styles.optionGroup}>
-                <label className={styles.optionLabel}>색상</label>
+              <div
+                className={styles.optionGroup}
+                role="group"
+                aria-labelledby={`${optionId}-color`}
+                aria-describedby={optionError === 'color' ? optionErrorId : undefined}
+              >
+                <span id={`${optionId}-color`} className={styles.optionLabel}>색상</span>
+                {optionError === 'color' && (
+                  <p id={optionErrorId} className={styles.optionError} role="alert">{PURCHASE_OPTION_ERRORS.color}</p>
+                )}
                 <div className={styles.colorOptions}>
-                  {product.colors.map((color) => (
+                  {product.colors.map((color, index) => (
                     <button
                       key={color}
+                      ref={index === 0 ? firstColorButtonRef : undefined}
                       className={`${styles.colorButton} ${selectedColor === color ? styles.selected : ''}`}
                       aria-pressed={selectedColor === color}
                       onClick={() => {
@@ -622,13 +639,27 @@ export default function ProductDetailClient({ product }: Props) {
               </div>
             )}
 
-            <div className={styles.optionGroup}>
-              <label className={styles.optionLabel}>수량</label>
+            <div
+              className={styles.optionGroup}
+              role="group"
+              aria-labelledby={`${optionId}-quantity`}
+              aria-describedby={optionError === 'quantity' ? optionErrorId : undefined}
+            >
+              <span id={`${optionId}-quantity`} className={styles.optionLabel}>수량</span>
+              {optionError === 'quantity' && (
+                <p id={optionErrorId} className={styles.optionError} role="alert">{PURCHASE_OPTION_ERRORS.quantity}</p>
+              )}
               <div className={styles.quantitySelector}>
                 <button
+                  ref={decreaseQuantityButtonRef}
                   className={styles.quantityButton}
                   aria-label={`수량 ${quantity}개 감소`}
-                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                  onClick={() => {
+                    setQuantity(Math.max(1, quantity - 1));
+                    if (optionError === 'quantity' && quantity - 1 <= product.stock) {
+                      setOptionError(null);
+                    }
+                  }}
                   disabled={!inStock || quantity <= 1}
                 >
                   -
@@ -647,9 +678,6 @@ export default function ProductDetailClient({ product }: Props) {
           </div>
 
           {/* 구매 버튼 */}
-          {optionError && (
-            <p role="alert">{optionError}</p>
-          )}
           {resumeIntentFeedback && (
             <p role="status" aria-live="polite">{resumeIntentFeedback}</p>
           )}
@@ -673,7 +701,7 @@ export default function ProductDetailClient({ product }: Props) {
             <Button
               variant="secondary"
               size="lg"
-              onClick={handleAddToCart}
+              onClick={() => handlePurchaseAction('cart')}
               className={styles.cartButton}
               disabled={!inStock || isAddingToCart}
             >
@@ -682,7 +710,7 @@ export default function ProductDetailClient({ product }: Props) {
             <Button
               variant="primary"
               size="lg"
-              onClick={handleBuyNow}
+              onClick={() => handlePurchaseAction('buy')}
               className={styles.buyButton}
               disabled={!inStock}
             >
@@ -750,7 +778,7 @@ export default function ProductDetailClient({ product }: Props) {
             aria-selected={activeTab === 'detail'}
             aria-controls="product-panel-detail"
             tabIndex={activeTab === 'detail' ? 0 : -1}
-            className={`${styles.tabHeader} ${activeTab === 'detail' ? styles.active : ''}`}
+            className={`${styles.tabHeader} ${styles.detailTab} ${activeTab === 'detail' ? styles.active : ''}`}
             onClick={() => setActiveTab('detail')}
             onKeyDown={(event) => handleTabKeyDown(event, 'detail')}
           >
@@ -805,6 +833,13 @@ export default function ProductDetailClient({ product }: Props) {
               aria-labelledby="product-tab-detail"
               className={styles.detailContent}
             >
+              {editorialStory && (
+                <ProductDetailEditorial
+                  key={editorialStory.basePath}
+                  productName={product.name}
+                  story={editorialStory}
+                />
+              )}
               <h3>상품 정보</h3>
               <p>{product.description}</p>
               
@@ -892,7 +927,7 @@ export default function ProductDetailClient({ product }: Props) {
 
           {activeTab === 'review' && (
             <div id="product-panel-review" role="tabpanel" aria-labelledby="product-tab-review">
-              <ProductReviews productId={product.id} />
+              <ProductReviews key={product.id} productId={product.id} demoReviews={demoReviews} />
             </div>
           )}
 

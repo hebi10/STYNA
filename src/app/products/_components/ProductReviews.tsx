@@ -5,13 +5,17 @@ import { useReview } from '@/context/reviewProvider';
 import { useAuth } from '@/context/authProvider';
 import { ReviewEligibilityOption, ReviewService } from '@/shared/services/reviewService';
 import { formatDate } from '@/shared/utils/dateFormat';
+import type { DemoProductReviews } from '@/shared/utils/demoProductReviews';
 import styles from './ProductReviews.module.css';
+
+const DEMO_REVIEW_PAGE_SIZE = 10;
 
 interface ProductReviewsProps {
   productId: string;
+  demoReviews?: DemoProductReviews;
 }
 
-export default function ProductReviews({ productId }: ProductReviewsProps) {
+export default function ProductReviews({ productId, demoReviews }: ProductReviewsProps) {
   const { 
     productReviews, 
     reviewSummaryByProductId,
@@ -27,8 +31,24 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
     status: 'loading' as const,
     summary: null,
   };
-  const reviewSummary = reviewSummaryState.summary;
-  
+  const [loadedReviewProductId, setLoadedReviewProductId] = useState<string | null>(null);
+  const [demoReviewLimit, setDemoReviewLimit] = useState(DEMO_REVIEW_PAGE_SIZE);
+  const hasDemoReviews = Boolean(demoReviews);
+  const isDemoListPending = hasDemoReviews && loadedReviewProductId !== productId;
+  const actualReviews = productReviews.filter((review) => review.productId === productId);
+  const activeDemoReviews = demoReviews && reviewSummaryState.status === 'ready'
+    && reviewSummaryState.summary?.totalReviews === 0
+    && !isDemoListPending && !loading && !error && actualReviews.length === 0
+    ? demoReviews
+    : undefined;
+  const reviewSummary = activeDemoReviews?.summary ?? reviewSummaryState.summary;
+  const displayedReviews = activeDemoReviews
+    ? activeDemoReviews.reviews.slice(0, demoReviewLimit)
+    : actualReviews;
+  const hasMoreDisplayedReviews = activeDemoReviews
+    ? demoReviewLimit < activeDemoReviews.reviews.length
+    : hasMoreReviews;
+
   const { user } = useAuth();
   const [showReviewForm, setShowReviewForm] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -43,8 +63,16 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
   });
 
   useEffect(() => {
-    loadProductReviews(productId);
-  }, [productId, loadProductReviews]);
+    const request = loadProductReviews(productId);
+    if (!hasDemoReviews) return;
+
+    let isCurrent = true;
+    void request.then(() => {
+      if (isCurrent) setLoadedReviewProductId(productId);
+    });
+
+    return () => { isCurrent = false; };
+  }, [hasDemoReviews, productId, loadProductReviews]);
 
   const getOptionKey = (option: ReviewEligibilityOption) => (
     JSON.stringify([option.orderId, option.productId, option.size, option.color])
@@ -152,7 +180,6 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
       {!showReviewForm && submitError && (
         <p className={styles.submitError} role="alert">{submitError}</p>
       )}
-
       {reviewSummaryState.status === 'error' ? (
         <div className={styles.error}>리뷰를 불러오지 못했습니다. 다시 시도해 주세요.</div>
       ) : reviewSummaryState.status === 'loading' ? (
@@ -281,15 +308,15 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
         <div className={styles.reviewList}>
           {error ? (
             <div className={styles.error}>리뷰를 불러오지 못했습니다. 다시 시도해 주세요.</div>
-          ) : loading && productReviews.length === 0 ? (
+          ) : (loading || isDemoListPending) && actualReviews.length === 0 ? (
             <div className={styles.loading}>리뷰를 불러오는 중...</div>
-          ) : productReviews.length === 0 && (reviewSummary?.totalReviews ?? 0) > 0 ? (
+          ) : displayedReviews.length === 0 && (reviewSummary?.totalReviews ?? 0) > 0 ? (
             <div className={styles.error}>리뷰를 불러오지 못했습니다. 다시 시도해 주세요.</div>
-          ) : productReviews.length === 0 ? (
+          ) : displayedReviews.length === 0 ? (
             <div className={styles.empty}>아직 리뷰가 없습니다. 첫 리뷰를 작성해보세요!</div>
           ) : (
             <>
-              {productReviews.map((review) => (
+              {displayedReviews.map((review) => (
               <div key={review.id} className={styles.reviewItem}>
                 <div className={styles.reviewHeader}>
                   <div className={styles.userInfo}>
@@ -298,7 +325,7 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
                     {review.isRecommended && (
                       <span className={styles.recommended}>추천</span>
                     )}
-                    {review.verifiedPurchase && (
+                    {!activeDemoReviews && review.verifiedPurchase && (
                       <span className={styles.verifiedPurchase}>구매 인증</span>
                     )}
                   </div>
@@ -306,7 +333,7 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
                     <span className={styles.date}>
                       {formatDate(review.createdAt)}
                     </span>
-                    {user?.uid === review.userId && (
+                    {!activeDemoReviews && user?.uid === review.userId && (
                       <button 
                         className={styles.deleteButton}
                         onClick={() => handleDeleteReview(review.id)}
@@ -331,10 +358,16 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
               </div>
             ))}
 
-              {hasMoreReviews && (
+              {hasMoreDisplayedReviews && (
                 <button
                   className={styles.loadMoreButton}
-                  onClick={() => loadMoreProductReviews(productId)}
+                  onClick={() => {
+                    if (activeDemoReviews) {
+                      setDemoReviewLimit((limit) => limit + DEMO_REVIEW_PAGE_SIZE);
+                      return;
+                    }
+                    void loadMoreProductReviews(productId);
+                  }}
                   disabled={loading}
                 >
                   {loading ? '로딩 중...' : '더 보기'}

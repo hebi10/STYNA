@@ -1,6 +1,11 @@
 import React from 'react';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { act, fireEvent, render as renderComponent, screen, waitFor } from '@testing-library/react';
+import { EventService } from '@/shared/services/eventService';
+import type { Event } from '@/shared/types/event';
 import MainBanner from './MainBanner';
+
+jest.mock('@/shared/libs/firebase/firebase', () => ({ db: {}, storage: {} }));
 
 jest.mock('./MainBanner.module.css', () => ({
   __esModule: true,
@@ -34,6 +39,37 @@ jest.mock('next/link', () => ({
 
 const storageUrl = (path: string) =>
   `https://firebasestorage.googleapis.com/v0/b/hebimall.firebasestorage.app/o/${encodeURIComponent(path)}?alt=media`;
+
+const getPublicEvents = jest.spyOn(EventService, 'getPublicEvents');
+
+const render = (component: React.ReactElement) => {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+  return renderComponent(component, {
+    wrapper: ({ children }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>,
+  });
+};
+
+const eventAt = (id: string, overrides: Partial<Event> = {}): Event => {
+  const now = Date.now();
+  return {
+    id,
+    title: '겨울 레이어링 기획전',
+    description: '겨울 상품을 둘러보세요.',
+    bannerImage: '/main/winter-event-banner.webp',
+    thumbnailImage: '/main/winter-event-portrait.webp',
+    eventType: 'special',
+    eligibilityType: 'none',
+    rewardType: 'none',
+    publicPolicyVerified: true,
+    isActive: true,
+    startDate: new Date(now - 60_000),
+    endDate: new Date(now + 60_000),
+    createdAt: new Date(now - 60_000),
+    updatedAt: new Date(now - 60_000),
+    participantCount: 0,
+    ...overrides,
+  };
+};
 
 const finishTrackTransition = (track: HTMLElement) => {
   const transitionEnd = new Event('transitionend', { bubbles: true });
@@ -124,6 +160,7 @@ const expectedCards = [
 describe('MainBanner', () => {
   beforeEach(() => {
     setMediaPreferences();
+    getPublicEvents.mockReset().mockResolvedValue([]);
   });
 
   afterEach(() => {
@@ -148,17 +185,78 @@ describe('MainBanner', () => {
 
     expect(links.some((link) => link.getAttribute('href')?.startsWith('/events/'))).toBe(false);
     expect(links.some((link) => link.getAttribute('href')?.startsWith('/categories/'))).toBe(false);
+    expect(getPublicEvents).not.toHaveBeenCalled();
   });
 
-  test('renders five portrait event slides on mobile', () => {
+  test('uses seasonal and shopping destinations on mobile while events load or fail', async () => {
     setMediaPreferences({ mobile: true });
+    let rejectEvents!: (reason: Error) => void;
+    getPublicEvents.mockReturnValue(new Promise((_resolve, reject) => { rejectEvents = reject; }));
     const { container } = render(<MainBanner />);
 
     expect(container.querySelectorAll('.mobileBannerCard')).toHaveLength(7);
-    expect(screen.getByRole('link', { name: '라스트 서머 세일 셀렉션 이벤트 보기' }))
-      .toHaveAttribute('href', '/events/event-2026-08-summer-sale-edit');
-    expect(screen.getByAltText('라스트 서머 세일 셀렉션 이벤트 배너'))
-      .toHaveAttribute('data-priority', 'true');
+    const seasonalLink = screen.getByRole('link', { name: /시즌 화보와 상품 보기/ });
+    expect(seasonalLink.getAttribute('href')).toMatch(/^\/style-now\//);
+    expect(seasonalLink.querySelector('img')).toHaveAttribute('data-priority', 'true');
+    expect(container.querySelector('a[href="/products"]')).toBeInTheDocument();
+    expect(container.querySelector('a[href^="/events/"]')).not.toBeInTheDocument();
+
+    await act(async () => rejectEvents(new Error('temporary failure')));
+    expect(seasonalLink).toBeInTheDocument();
+    expect(container.querySelector('a[href^="/events/"]')).not.toBeInTheDocument();
+  });
+
+  test('links only to verified and currently running events, keeping the first slide stable', async () => {
+    setMediaPreferences({ mobile: true, reducedMotion: true });
+    getPublicEvents.mockResolvedValue([
+      eventAt('ongoing'),
+      eventAt('ended', { endDate: new Date(Date.now() - 1_000) }),
+      eventAt('upcoming', { startDate: new Date(Date.now() + 1_000) }),
+      eventAt('unverified', { publicPolicyVerified: false }),
+      eventAt('disabled', { isActive: false }),
+    ]);
+    const { container } = render(<MainBanner />);
+    const seasonalLink = screen.getByRole('link', { name: /시즌 화보와 상품 보기/ });
+
+    await waitFor(() => expect(container.querySelector('a[href="/events/ongoing"]')).toBeInTheDocument());
+    expect(getPublicEvents).toHaveBeenCalledWith({ isActive: true });
+    expect(seasonalLink).toHaveAttribute('tabindex', '0');
+    expect(new Set(Array.from(container.querySelectorAll<HTMLAnchorElement>('a[href^="/events/"]'), link => link.getAttribute('href'))))
+      .toEqual(new Set(['/events/ongoing']));
+
+    fireEvent.click(screen.getByRole('button', { name: '2번 배너 보기' }));
+    const eventLink = screen.getByRole('link', { name: '겨울 레이어링 기획전 이벤트 보기' });
+    expect(eventLink.querySelector('img')).toHaveAttribute('src', '/main/winter-event-portrait.webp');
+  });
+
+  test.each(['05', '11'])('uses the smaller winter event image %s on mobile', async (productNumber) => {
+    setMediaPreferences({ mobile: true, reducedMotion: true });
+    const imagePath = `/style-now/winter/style-now-winter-product-${productNumber}`;
+    getPublicEvents.mockResolvedValue([eventAt('winter', { thumbnailImage: `${imagePath}.webp` })]);
+
+    const { container } = render(<MainBanner />);
+    const eventImage = () => container.querySelector('a[href="/events/winter"] img');
+
+    await waitFor(() => expect(eventImage()).toHaveAttribute('src', `${imagePath}-mobile.webp`));
+    expect(eventImage()).toHaveAttribute('data-priority', 'false');
+    expect(container.querySelector(`img[src="${imagePath}.webp"]`)).not.toBeInTheDocument();
+  });
+
+  test('replaces an event when it ends even while the carousel is paused', async () => {
+    jest.useFakeTimers();
+    setMediaPreferences({ mobile: true, reducedMotion: true });
+    getPublicEvents.mockResolvedValue([
+      eventAt('ending', { endDate: new Date(Date.now() + 5_000) }),
+    ]);
+    const { container } = render(<MainBanner />);
+    await waitFor(() => expect(container.querySelector('a[href="/events/ending"]')).toBeInTheDocument());
+    fireEvent.click(screen.getByRole('button', { name: '2번 배너 보기' }));
+    expect(screen.getByRole('link', { name: '겨울 레이어링 기획전 이벤트 보기' })).toBeInTheDocument();
+
+    act(() => jest.advanceTimersByTime(5_001));
+
+    expect(container.querySelector('a[href="/events/ending"]')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /전체 상품 보기/ })).toHaveAttribute('href', '/products');
   });
 
   test('renders five segment buttons instead of visual pagination dots', () => {
@@ -472,9 +570,38 @@ describe('MainBanner', () => {
     expect(track?.style.getPropertyValue('--drag-offset')).toBe('0px');
   });
 
-  test('does not open a product link after a short drag snaps back', () => {
+  test('leaves a mobile banner tap targeted at its link', () => {
+    setMediaPreferences({ mobile: true });
+    const { container } = render(<MainBanner />);
+    const viewport = container.querySelector<HTMLElement>('.bannerViewport')!;
+    const capturePointer = jest.fn();
+    const releasePointer = jest.fn();
+    viewport.setPointerCapture = capturePointer;
+    viewport.releasePointerCapture = releasePointer;
+    viewport.hasPointerCapture = () => false;
+    const link = screen.getByRole('link', { name: /시즌 화보와 상품 보기/ });
+    const onClick = jest.fn((event: MouseEvent) => event.preventDefault());
+    link.addEventListener('click', onClick);
+
+    fireEvent(link, new MouseEvent('pointerdown', { bubbles: true, clientX: 200 }));
+    fireEvent(link, new MouseEvent('pointermove', { bubbles: true, clientX: 202 }));
+    fireEvent(link, new MouseEvent('pointerup', { bubbles: true, clientX: 202 }));
+    fireEvent.click(link);
+
+    expect(capturePointer).not.toHaveBeenCalled();
+    expect(releasePointer).not.toHaveBeenCalled();
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: '다음 배너' })).toBeEnabled();
+  });
+
+  test('captures an actual drag and prevents the link from opening when it snaps back', () => {
     const { container } = render(<MainBanner />);
     const viewport = container.querySelector<HTMLElement>('.bannerViewport');
+    const capturePointer = jest.fn();
+    const releasePointer = jest.fn();
+    viewport!.setPointerCapture = capturePointer;
+    viewport!.releasePointerCapture = releasePointer;
+    viewport!.hasPointerCapture = () => capturePointer.mock.calls.length > 0;
     const productLink = container.querySelector<HTMLAnchorElement>(
       'a[tabindex="0"][aria-label="쿨터치 오버핏 반팔 셔츠 상품 배너"]',
     );
@@ -484,16 +611,19 @@ describe('MainBanner', () => {
       button: 0,
       clientX: 320,
     }));
+    expect(capturePointer).not.toHaveBeenCalled();
     fireEvent(viewport!, new MouseEvent('pointermove', {
       bubbles: true,
       button: 0,
       clientX: 300,
     }));
+    expect(capturePointer).toHaveBeenCalledTimes(1);
     fireEvent(viewport!, new MouseEvent('pointerup', {
       bubbles: true,
       button: 0,
       clientX: 300,
     }));
+    expect(releasePointer).toHaveBeenCalledTimes(1);
 
     const clickEvent = new MouseEvent('click', { bubbles: true, cancelable: true });
     productLink?.dispatchEvent(clickEvent);

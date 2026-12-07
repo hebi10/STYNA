@@ -10,11 +10,14 @@ import { getProductPricing } from '@/shared/utils/productPricing';
 import AsyncStatePanel from './AsyncStatePanel';
 import styles from './FeaturedProducts.module.css';
 
-const FEATURED_HERO_IMAGE = '/images/featured-products-editorial.png';
-const LEGACY_FEATURED_HERO_IMAGE = '/style-now/autumn/style-now-autumn-main.webp';
+const FEATURED_HERO_IMAGE = '/images/featured-products-editorial.webp';
+const LEGACY_FEATURED_HERO_IMAGES = [
+  '/images/featured-products-editorial.png',
+  '/style-now/autumn/style-now-autumn-main.webp',
+];
 
 function resolveFeaturedHeroImage(heroImage?: string) {
-  if (!heroImage || heroImage === LEGACY_FEATURED_HERO_IMAGE) {
+  if (!heroImage || LEGACY_FEATURED_HERO_IMAGES.includes(heroImage)) {
     return FEATURED_HERO_IMAGE;
   }
 

@@ -6,6 +6,7 @@
 
 .authLayout {
   display: grid;
+  grid-template-areas: "brand form";
   grid-template-columns: minmax(0, 1.05fr) minmax(360px, 440px);
   gap: 2rem;
   align-items: stretch;
@@ -14,6 +15,7 @@
 }
 
 .brandPanel {
+  grid-area: brand;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -23,18 +25,8 @@
   background: #efefef;
 }
 
-.eyebrow,
-.formEyebrow,
-.demoEyebrow {
-  margin: 0;
-  color: #666666;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-}
-
 .heroTitle {
-  margin: 1.25rem 0 0;
+  margin: 0;
   color: #111111;
   font-size: clamp(2.75rem, 5vw, 3.5rem);
   font-weight: 700;
@@ -58,20 +50,6 @@
   list-style: none;
 }
 
-.featureList li {
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
-  gap: 0.75rem;
-  align-items: start;
-}
-
-.featureIndex {
-  color: #999999;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
 .featureList strong {
   display: block;
   color: #111111;
@@ -87,6 +65,7 @@
 }
 
 .formPanel {
+  grid-area: form;
   display: flex;
   min-width: 0;
   border: 1px solid #d9d9d9;
@@ -103,18 +82,27 @@
 }
 
 .formTitle {
-  margin: 0.5rem 0 0;
+  margin: 0;
   color: #111111;
   font-size: 2rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
-.formDescription {
+.productContext {
   margin: 0.75rem 0 0;
-  color: #555555;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--off-white);
+  color: var(--black);
   font-size: 0.875rem;
-  line-height: 1.7;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.productContext p {
+  margin: 0.25rem 0 0;
+  color: #555555;
 }
 
 .form {
@@ -125,6 +113,10 @@
 
 .loginInput {
   min-height: 50px;
+}
+
+.loginInput::placeholder {
+  color: #666666;
 }
 
 .loginStatus {
@@ -171,15 +163,23 @@
 }
 
 .loginButton:disabled {
-  border-color: #d0d0d0;
-  background: #d0d0d0;
-  color: #777777;
+  border-color: #dddddd;
+  background: #eeeeee;
+  color: #666666;
+  opacity: 1;
+}
+
+.loginInput:focus-visible,
+.loginButton:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
 }
 
 .demoPanel {
   margin-top: 2rem;
   padding-top: 1.5rem;
   border-top: 1px solid #e3e3e3;
+  scroll-margin-block-start: 7rem;
 }
 
 .demoHeader {
@@ -187,18 +187,11 @@
 }
 
 .demoTitle {
-  margin: 0.5rem 0 0;
+  margin: 0;
   color: #111111;
   font-size: 1.375rem;
   font-weight: 700;
   line-height: 1.3;
-}
-
-.demoDescription {
-  margin: 0.625rem 0 0;
-  color: #555555;
-  font-size: 0.875rem;
-  line-height: 1.7;
 }
 
 .demoActions {
@@ -207,10 +200,8 @@
 }
 
 .demoButton {
-  display: grid;
-  grid-template-columns: 1.75rem minmax(0, 1fr) 1.25rem;
+  display: flex;
   align-items: center;
-  gap: 0.875rem;
   width: 100%;
   min-height: 56px;
   padding: 0.875rem;
@@ -232,13 +223,6 @@
   opacity: 0.62;
 }
 
-.demoIndex {
-  color: #999999;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
 .demoButtonContent {
   display: grid;
   gap: 0.25rem;
@@ -257,15 +241,9 @@
   line-height: 1.5;
 }
 
-.demoArrow {
-  color: #666666;
-  font-size: 1.125rem;
-  line-height: 1;
-}
-
 .demoPolicy {
   margin: 1rem 0 0;
-  color: #777777;
+  color: #666666;
   font-size: 0.75rem;
   line-height: 1.7;
 }
@@ -334,51 +312,63 @@
 
 @media (max-width: 1024px) {
   .authLayout {
+    grid-template-areas: "form" "brand";
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1rem;
     min-height: auto;
   }
 
   .brandPanel {
-    min-height: 440px;
-    padding: 2.5rem 1.75rem;
+    padding: 1rem 1.25rem;
   }
 
-  .heroTitle {
-    font-size: 2.625rem;
+  .heroTitle,
+  .featureList {
+    display: none;
+  }
+
+  .heroDescription {
+    margin: 0;
+    font-size: 0.875rem;
   }
 }
 
 @media (max-width: 768px) {
-  .brandPanel {
-    min-height: auto;
-    padding: 1.75rem 1.25rem;
-  }
-
-  .heroTitle {
-    font-size: 2rem;
-    line-height: 1.1;
-  }
-
-  .heroDescription {
-    margin-top: 1rem;
-    font-size: 0.875rem;
-  }
-
-  .featureList {
-    margin-top: 2rem;
-  }
-
   .formInner {
-    padding: 2rem 1.25rem;
+    padding: 1.25rem;
+  }
+
+  .formHeader {
+    margin-bottom: 1rem;
   }
 
   .formTitle {
     font-size: 1.75rem;
   }
 
+  .form {
+    gap: 0.75rem;
+  }
+
+  .demoPanel {
+    margin-top: 1rem;
+    padding-top: 1rem;
+  }
+
+  .demoHeader {
+    margin-bottom: 0.625rem;
+  }
+
   .demoTitle {
     font-size: 1.25rem;
+  }
+
+  .demoButton {
+    padding: 0.625rem 0.75rem;
+  }
+
+  .link {
+    margin-top: 1rem;
   }
 }
 

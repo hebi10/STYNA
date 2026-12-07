@@ -165,6 +165,33 @@ describe('loadEventProducts', () => {
     expect(service.getSaleProducts).toHaveBeenCalledWith(8);
   });
 
+  test('shows only the active curated products in the event’s configured order', async () => {
+    const service = createProductLoader({
+      byId: [activeProduct('featured-1'), activeProduct('featured-2'), inactiveProduct('inactive')],
+      categories: { tops: [activeProduct('category-product')] },
+      fallback: [activeProduct('recommended-product')],
+    });
+    const event = {
+      ...createEvent({ eventType: 'special', targetCategories: ['tops'], targetProducts: ['other'] }),
+      featuredProductIds: ['featured-2', 'inactive', 'featured-2', 'wrong/id', 'featured-1'],
+    };
+
+    const products = await loadEventProducts({ event, variant: 'special', service });
+
+    expect(products.map(product => product.id)).toEqual(['featured-2', 'featured-1']);
+    expect(service.getProductById.mock.calls).toEqual([['featured-2'], ['inactive'], ['featured-1']]);
+    expect(service.getProductsByCategory).not.toHaveBeenCalled();
+    expect(service.getRecommendedProducts).not.toHaveBeenCalled();
+  });
+
+  test('keeps an explicitly empty curated section empty', async () => {
+    const service = createProductLoader({ fallback: [activeProduct('recommended-product')] });
+    const event = { ...createEvent({ eventType: 'special' }), featuredProductIds: [] };
+
+    await expect(loadEventProducts({ event, variant: 'special', service })).resolves.toEqual([]);
+    expect(service.getRecommendedProducts).not.toHaveBeenCalled();
+  });
+
   test('deduplicates category products before using the variant fallback', async () => {
     const service = createProductLoader({
       categories: {

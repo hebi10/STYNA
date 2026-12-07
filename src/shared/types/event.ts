@@ -34,6 +34,7 @@ export interface Event {
   couponCode?: string;
   rewardCouponId?: string;
   targetProducts?: string[];
+  featuredProductIds?: string[];
   targetCategories?: string[];
   participantCount: number;
   maxParticipants?: number;
