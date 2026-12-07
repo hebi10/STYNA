@@ -1,0 +1,669 @@
+{
+  "u0GhU8mdpZ6LHcZWQaol": {
+    "basePath": "/products/editorial/catalog-v1/u0GhU8mdpZ6LHcZWQaol",
+    "hero": {
+      "title": "아이보리 에코 숄더백",
+      "alt": "아이보리 가방을 어깨에 걸친 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "어깨에 걸면 옆에 오는 가방",
+        "alt": "어깨에 멘 아이보리 가방의 비율",
+        "description": "얇은 끈을 어깨에 걸면 몸체가 몸 옆으로 가볍게 떨어집니다."
+      },
+      "angle": {
+        "title": "덮개와 둥근 몸체",
+        "alt": "아이보리 숄더백 정면과 둥근 모서리",
+        "description": "부드럽게 둥근 몸체 위에 같은 색 덮개가 겹쳐집니다."
+      },
+      "construction": {
+        "title": "덮개가 겹쳐지는 가장자리",
+        "alt": "아이보리 덮개와 가방 몸체가 만나는 선 확대",
+        "description": "덮개 아래로 이어지는 모서리와 가장자리의 봉제선을 가까이 볼 수 있습니다."
+      },
+      "texture": {
+        "title": "아이보리 겉감의 잔결",
+        "alt": "아이보리 겉감과 모서리 봉제 확대",
+        "description": "아이보리 겉감 위로 잔잔한 직물 결이 고르게 이어집니다."
+      }
+    }
+  },
+  "oMmMQqIss82rqyMntTuK": {
+    "basePath": "/products/editorial/catalog-v1/oMmMQqIss82rqyMntTuK",
+    "hero": {
+      "title": "미니멀 스퀘어 클러치",
+      "alt": "손에 든 어두운 색 직사각형 클러치"
+    },
+    "chapters": {
+      "wear": {
+        "title": "한 손에 드는 직사각형 클러치",
+        "alt": "어두운 색 클러치를 한 손에 든 모습",
+        "description": "손에 들었을 때 가방의 폭과 얇게 떨어지는 모양을 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "반듯한 정면 실루엣",
+        "alt": "클러치의 직사각형 정면",
+        "description": "직선으로 떨어지는 윗부분과 각이 정돈된 몸체가 보입니다."
+      },
+      "construction": {
+        "title": "윗부분의 짧은 지퍼 손잡이",
+        "alt": "클러치 상단 지퍼와 가장자리 확대",
+        "description": "몸체 윗면을 따라 이어진 지퍼에 작은 손잡이가 달려 있습니다."
+      },
+      "texture": {
+        "title": "매트한 표면과 가장자리",
+        "alt": "매트한 클러치 표면과 봉제선 확대",
+        "description": "은은하게 빛을 받는 표면과 정돈된 가장자리를 가까이 볼 수 있습니다."
+      }
+    }
+  },
+  "28cUFsGrwLdwzvkhbDnV": {
+    "basePath": "/products/editorial/catalog-v1/28cUFsGrwLdwzvkhbDnV",
+    "hero": {
+      "title": "구조적인 토프 핸드백",
+      "alt": "둥근 손잡이로 토프색 가방을 든 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "둥근 손잡이로 들었을 때",
+        "alt": "한 손으로 토프색 핸드백 손잡이를 잡은 모습",
+        "description": "두 손잡이를 함께 잡을 때 몸체가 몸 옆에 놓이는 크기를 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "각을 살린 가방 정면",
+        "alt": "두 손잡이와 금빛 장식이 보이는 정면",
+        "description": "뚜렷한 앞면 실루엣에 둥근 손잡이와 작은 금빛 장식이 배치되어 있습니다."
+      },
+      "construction": {
+        "title": "앞면 스트랩과 금빛 장치",
+        "alt": "양쪽 스트랩이 모이는 금빛 장치 확대",
+        "description": "앞면의 스트랩이 가운데 작은 금빛 장치에서 만납니다."
+      },
+      "texture": {
+        "title": "토프 겉면의 은은한 결",
+        "alt": "토프색 표면과 가장자리 봉제 확대",
+        "description": "표면의 잔결과 색을 맞춘 봉제선이 가까이에서 드러납니다."
+      }
+    }
+  },
+  "cool-touch-wide-banding-pants": {
+    "basePath": "/products/editorial/catalog-v1/cool-touch-wide-banding-pants",
+    "hero": {
+      "title": "차콜 와이드 밴딩 팬츠",
+      "alt": "차콜 밴딩 팬츠를 입은 야외 착용컷"
+    },
+    "chapters": {
+      "wear": {
+        "title": "발목까지 이어지는 넓은 폭",
+        "alt": "차콜 팬츠의 허리에서 바짓단이 보이는 모습",
+        "description": "허벅지부터 발목까지 폭이 넉넉한 실루엣을 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "와이드 팬츠의 앞선",
+        "alt": "차콜 팬츠의 허리와 다리 모양이 보이는 정면",
+        "description": "허리 밴드 아래로 양쪽 바짓단이 고르게 떨어집니다."
+      },
+      "construction": {
+        "title": "고르게 잡힌 허리 셔링",
+        "alt": "밴딩 허리와 몸판 접합부 확대",
+        "description": "밴드 아래 촘촘하게 모인 원단이 앞판으로 자연스럽게 이어집니다."
+      },
+      "texture": {
+        "title": "차콜 원단의 부드러운 표면",
+        "alt": "어두운 원단의 접힌 부분과 잔결 확대",
+        "description": "빛이 닿는 사선에서 차콜 원단 표면의 가는 결을 볼 수 있습니다."
+      }
+    }
+  },
+  "OSYWGbKSQw5RR45NxOxo": {
+    "basePath": "/products/editorial/catalog-v1/OSYWGbKSQw5RR45NxOxo",
+    "hero": {
+      "title": "브라운 빈티지 메신저백",
+      "alt": "브라운 메신저백을 한 손에 든 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "손에 들었을 때의 폭",
+        "alt": "메신저백을 손잡이로 들어 올린 모습",
+        "description": "코트 옆에 들었을 때 가방의 폭과 높이를 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "덮개를 닫은 가방 정면",
+        "alt": "브라운 덮개와 두 고정끈이 보이는 메신저백",
+        "description": "직사각형 몸체 위를 덮는 넓은 덮개와 손잡이 위치를 확인할 수 있습니다."
+      },
+      "construction": {
+        "title": "두 줄 고정끈과 버클",
+        "alt": "브라운 고정끈과 사각 버클 확대",
+        "description": "덮개 양쪽에 내려오는 브라운 끈이 사각 버클에 맞물립니다."
+      },
+      "texture": {
+        "title": "브라운 표면과 자리 잡은 봉제선",
+        "alt": "브라운 겉감과 덮개 끝 봉제 확대",
+        "description": "빛이 닿는 부분에서 겉감의 잔결과 가장자리 봉제선이 보입니다."
+      }
+    }
+  },
+  "K3kb2iPR3QQ7guhsKTkM": {
+    "basePath": "/products/editorial/catalog-v1/K3kb2iPR3QQ7guhsKTkM",
+    "hero": {
+      "title": "클래식 브라운 백팩",
+      "alt": "등에 멘 브라운 플랩 백팩의 측면"
+    },
+    "chapters": {
+      "wear": {
+        "title": "등에 멨을 때의 높이",
+        "alt": "두 어깨 끈으로 브라운 백팩을 멘 모습",
+        "description": "두 끈으로 멨을 때 등의 어느 지점까지 가방이 내려오는지 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "넓은 덮개와 아래 수납부",
+        "alt": "덮개 아래 수납부가 보이는 백팩 정면",
+        "description": "등판 위쪽의 작은 손잡이와 앞, 옆에 놓인 수납부가 보입니다."
+      },
+      "construction": {
+        "title": "버클을 통해 닫는 덮개",
+        "alt": "브라운 백팩 앞 버클과 끈의 봉제 확대",
+        "description": "덮개에서 내려온 끈이 앞면의 버클과 맞물립니다."
+      },
+      "texture": {
+        "title": "브라운 겉감의 표면",
+        "alt": "풍부한 브라운 표면의 잔결과 바느질 확대",
+        "description": "표면의 색이 빛에 따라 미묘하게 달라지고 가장자리 봉제선이 드러납니다."
+      }
+    }
+  },
+  "YSmefxV0FT7urQRrPCPi": {
+    "basePath": "/products/editorial/catalog-v1/YSmefxV0FT7urQRrPCPi",
+    "hero": {
+      "title": "블랙 어반 크로스백",
+      "alt": "밝은 옷 위로 검은 크로스백을 사선으로 멘 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "사선으로 걸쳐 멘 모습",
+        "alt": "차림 위에 사선으로 착용한 크로스백",
+        "description": "사선으로 멨을 때 가방이 허리 옆으로 오는 위치와 폭을 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "둥근 모서리의 정면",
+        "alt": "앞 지퍼와 검은 끈이 보이는 가방 정면",
+        "description": "둥근 모서리의 검은 몸체 위로 앞 지퍼가 가로로 이어집니다."
+      },
+      "construction": {
+        "title": "앞 포켓의 지퍼",
+        "alt": "검은 크로스백의 앞 지퍼 트랙과 손잡이 확대",
+        "description": "앞쪽 지퍼의 작은 손잡이와 그 주변의 박음선을 확인할 수 있습니다."
+      },
+      "texture": {
+        "title": "블랙 표면과 곡선 봉제",
+        "alt": "검은 겉면과 둥근 모서리 봉제 확대",
+        "description": "모서리를 감싸게 이어지는 봉제선과 표면의 잔결이 보입니다."
+      }
+    }
+  },
+  "LdhEW1R4TAH0YCe6o8Rq": {
+    "basePath": "/products/editorial/catalog-v1/LdhEW1R4TAH0YCe6o8Rq",
+    "hero": {
+      "title": "블랙 하드케이스 캐리어",
+      "alt": "터미널에서 검은 캐리어를 끌고 가는 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "손잡이를 올려 끌었을 때",
+        "alt": "검은 캐리어의 높이와 바퀴가 보이는 사용 연출",
+        "description": "손잡이를 올려 끌었을 때 몸체가 다리 옆 어디에 오는지 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "가로 띠가 이어지는 외관",
+        "alt": "검은 캐리어의 가로 띠와 바퀴가 보이는 정면",
+        "description": "검은 외관을 따라 얕은 가로 띠가 일정한 간격으로 이어집니다."
+      },
+      "construction": {
+        "title": "상단 손잡이와 케이스 경계",
+        "alt": "위로 뻗은 검은 손잡이와 케이스 상단 확대",
+        "description": "직사각 손잡이가 케이스 윗면에서 올라오는 지점이 보입니다."
+      },
+      "texture": {
+        "title": "매트한 케이스 표면",
+        "alt": "검은 케이스의 평평한 면과 튀어나온 가로 띠 확대",
+        "description": "낮은 광택의 검은 표면과 가로 띠가 만나는 경계를 가까이 볼 수 있습니다."
+      }
+    }
+  },
+  "linen-like-bermuda-shorts": {
+    "basePath": "/products/editorial/catalog-v1/linen-like-bermuda-shorts",
+    "hero": {
+      "title": "아이보리 버뮤다 쇼츠",
+      "alt": "아이보리 쇼츠를 입은 허리에서 무릎까지의 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "다리에 남는 시원한 여유",
+        "alt": "밑단의 폭이 드러나는 버뮤다 쇼츠 착용컷",
+        "description": "허리 아래에서 넓게 떨어지는 바짓단의 폭을 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "평평하게 펼친 앞판",
+        "alt": "아이보리 쇼츠의 허리와 앞주름이 보이는 컷",
+        "description": "허리 위의 고리와 앞판의 턱, 양쪽 밑단을 한눈에 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "앞판에 볼륨을 만드는 턱",
+        "alt": "아이보리 쇼츠 허리선과 앞턱 확대",
+        "description": "허리 아래에 접힌 턱에서 원단이 넓게 이어집니다."
+      },
+      "texture": {
+        "title": "아이보리 원단의 짜임",
+        "alt": "밝은 아이보리 원단과 접힌 밑단 확대",
+        "description": "밑단에 남는 잔잔한 직물 결을 가까이에서 볼 수 있습니다."
+      }
+    }
+  },
+  "U2IRDVTmJCm573HadZyp": {
+    "basePath": "/products/editorial/catalog-v1/U2IRDVTmJCm573HadZyp",
+    "hero": {
+      "title": "로즈빛 체인 팔찌",
+      "alt": "손목에 얇은 로즈빛 팔찌를 착용한 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "손목에 놓이는 가는 체인",
+        "alt": "로즈빛 체인을 손목에 착용한 가까운 모습",
+        "description": "작은 타원 링크가 손목 형태를 따라 이어집니다."
+      },
+      "angle": {
+        "title": "원을 이룬 타원 링크",
+        "alt": "로즈빛 체인을 원형으로 놓은 상품컷",
+        "description": "팔찌를 펼쳐 링크의 크기와 잠금이 있는 위치를 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "작은 잠금과 연결 고리",
+        "alt": "로즈빛 팔찌의 잠금과 연결 고리 확대",
+        "description": "끝의 작은 고리에 잠금 장치가 걸리는 모습을 가까이 볼 수 있습니다."
+      },
+      "texture": {
+        "title": "로즈빛 링크의 반사",
+        "alt": "빛을 받는 얇은 로즈빛 링크 확대",
+        "description": "곡선으로 이어진 링크마다 부드러운 빛이 반사됩니다."
+      }
+    }
+  },
+  "08bAASTc0HwiDhecRehh": {
+    "basePath": "/products/editorial/catalog-v1/08bAASTc0HwiDhecRehh",
+    "hero": {
+      "title": "투명한 원형 스터드 귀걸이",
+      "alt": "귓불에 투명한 원형 스터드를 착용한 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "귓불에 놓이는 작은 스터드",
+        "alt": "원형 스터드 한 짝을 착용한 가까운 모습",
+        "description": "귓불 중앙에 놓이는 스톤의 크기와 노란빛 테두리가 보입니다."
+      },
+      "angle": {
+        "title": "두 짝의 스터드와 침",
+        "alt": "투명한 원형 스터드 두 짝을 놓아 본 컷",
+        "description": "두 짝의 앞면과 뒤로 이어지는 가는 침을 함께 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "스톤을 감싸는 가는 고정발",
+        "alt": "투명한 스톤 양옆의 노란빛 고정발 확대",
+        "description": "원형 스톤 둘레를 작은 고정발이 감싸고 있습니다."
+      },
+      "texture": {
+        "title": "투명한 스톤의 반사면",
+        "alt": "빛을 받아 드러나는 투명한 스톤의 선명한 면",
+        "description": "빛이 들어오는 방향에 따라 스톤의 각진 면이 다르게 보입니다."
+      }
+    }
+  },
+  "ibXKM3bH8EPRSMny8q9c": {
+    "basePath": "/products/editorial/catalog-v1/ibXKM3bH8EPRSMny8q9c",
+    "hero": {
+      "title": "옐로우 톤 체인 목걸이",
+      "alt": "목 아래에 가는 옐로우 톤 체인을 착용한 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "목선을 따라 내려오는 체인",
+        "alt": "목둘레 위에 옐로우 톤 체인을 착용한 모습",
+        "description": "얇은 체인이 목선 아래로 가볍게 곡선을 이룹니다."
+      },
+      "angle": {
+        "title": "한 바퀴 이어진 체인",
+        "alt": "목걸이를 원형으로 놓은 상품컷",
+        "description": "연결부를 포함해 타원 링크가 한 바퀴 이어지는 모양을 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "양 끝을 잇는 작은 잠금",
+        "alt": "옐로우 톤 체인의 연결 고리와 잠금 확대",
+        "description": "작은 잠금 장치가 체인 양쪽 끝을 이어줍니다."
+      },
+      "texture": {
+        "title": "서로 맞물린 얇은 링크",
+        "alt": "노란빛 링크가 교차하는 부분 확대",
+        "description": "노란빛 링크가 겹치는 부분마다 빛이 고르게 돌아 나옵니다."
+      }
+    }
+  },
+  "IpE55iAAiNy8gXxR8YFQ": {
+    "basePath": "/products/editorial/catalog-v1/IpE55iAAiNy8gXxR8YFQ",
+    "hero": {
+      "title": "실버 톤 팔찌 세트",
+      "alt": "손목 위에 실버 톤 팔찌를 겹쳐 착용한 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "서로 다른 링크를 함께 착용",
+        "alt": "가는 실버 톤 팔찌를 손목에 겹쳐 맨 모습",
+        "description": "가느다란 링크와 조금 굵은 링크를 함께 착용했을 때의 차이가 보입니다."
+      },
+      "angle": {
+        "title": "나란히 놓고 본 팔찌들",
+        "alt": "서로 다른 실버 톤 팔찌를 가로로 나란히 놓은 컷",
+        "description": "매끄러운 장식, 둥근 링크 등 각 팔찌마다 다른 짜임을 확인할 수 있습니다."
+      },
+      "construction": {
+        "title": "끝단에서 만나는 잠금 고리",
+        "alt": "다른 형태의 실버 톤 링크와 잠금 고리 확대",
+        "description": "옆으로 나란히 놓고 링크 모양과 끝단의 작은 잠금을 비교할 수 있습니다."
+      },
+      "texture": {
+        "title": "실버 톤 링크의 선명한 가장자리",
+        "alt": "은빛 링크가 맞물려 빛나는 부분 확대",
+        "description": "빛을 받는 부분에서 링크의 가는 가장자리가 뚜렷하게 드러납니다."
+      }
+    }
+  },
+  "ZEMIfgpl9ZLAG8lgkMub": {
+    "basePath": "/products/editorial/catalog-v1/ZEMIfgpl9ZLAG8lgkMub",
+    "hero": {
+      "title": "블루 스톤 칵테일 반지",
+      "alt": "손가락에 네이비 블루 스톤 반지를 착용한 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "손 위에서 또렷한 타원 스톤",
+        "alt": "손가락에 딥 블루 타원 반지를 끼운 모습",
+        "description": "밴드 위로 올라온 타원 스톤이 손 위에서 차지하는 비율이 보입니다."
+      },
+      "angle": {
+        "title": "가느다란 밴드와 블루 스톤",
+        "alt": "실버 톤 밴드와 타원 블루 스톤의 정면",
+        "description": "장식 없는 밴드 위에 짙은 블루 스톤이 놓여 있습니다."
+      },
+      "construction": {
+        "title": "밴드 위로 올라온 고정발",
+        "alt": "블루 스톤을 감싸는 작은 프롱과 밴드 확대",
+        "description": "작은 고정발이 타원 스톤의 가장자리를 잡고 있습니다."
+      },
+      "texture": {
+        "title": "딥 블루 스톤이 빛을 받는 면",
+        "alt": "차분한 빛에서 투명하게 반사되는 짙은 블루 스톤 확대",
+        "description": "각진 면마다 조금씩 다른 짙은 블루가 드러납니다."
+      }
+    }
+  },
+  "FdDywMIh90USigMNMGyU": {
+    "basePath": "/products/editorial/catalog-v1/FdDywMIh90USigMNMGyU",
+    "hero": {
+      "title": "실버 톤 메탈 브레이슬릿 시계",
+      "alt": "손목에 실버 톤 시계를 착용한 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "손목 위에 놓이는 둥근 다이얼",
+        "alt": "둥근 실버 톤 시계를 손목에 찬 모습",
+        "description": "손목 위에서 둥근 다이얼과 메탈 브레이슬릿의 폭을 확인할 수 있습니다."
+      },
+      "angle": {
+        "title": "정면에서 본 다이얼과 링크",
+        "alt": "둥근 다이얼과 메탈 브레이슬릿이 함께 보이는 시계컷",
+        "description": "정면에서 다이얼의 가는 눈금과 브레이슬릿이 만나는 부분을 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "케이스 옆 크라운과 연결부",
+        "alt": "시계 케이스의 옆 크라운과 브레이슬릿 연결부 확대",
+        "description": "케이스 옆의 작은 크라운과 브레이슬릿이 만나는 부분을 볼 수 있습니다."
+      },
+      "texture": {
+        "title": "메탈 브레이슬릿의 반사",
+        "alt": "밝게 빛을 받는 메탈 링크의 가장자리 확대",
+        "description": "각 링크의 평평한 면과 모서리에서 빛이 다르게 반사됩니다."
+      }
+    }
+  },
+  "FUrd0sKgYuMWrhVkut2I": {
+    "basePath": "/products/editorial/catalog-v1/FUrd0sKgYuMWrhVkut2I",
+    "hero": {
+      "title": "아쿠아 블루 스톤 귀걸이",
+      "alt": "귓불에 아쿠아 블루 스터드를 착용한 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "귓불에 놓이는 작은 아쿠아 스톤",
+        "alt": "아쿠아 블루 스터드 한 짝을 착용한 모습",
+        "description": "귓불 가까이 놓이는 푸른 스톤의 크기와 작은 은빛 테두리가 보입니다."
+      },
+      "angle": {
+        "title": "아쿠아 스터드 두 짝의 형태",
+        "alt": "연한 블루 스터드 두 짝과 침이 보이는 상품컷",
+        "description": "두 짝을 나란히 놓으면 정면 스톤과 옆으로 이어지는 침이 보입니다."
+      },
+      "construction": {
+        "title": "스톤 둘레를 감싸는 작은 프롱",
+        "alt": "아쿠아 스톤을 잡아주는 은빛 고정발 확대",
+        "description": "정면 가장자리의 작은 은빛 발이 푸른 스톤을 감싸고 있습니다."
+      },
+      "texture": {
+        "title": "맑은 아쿠아 블루의 반사면",
+        "alt": "아쿠아 블루 스톤의 밝은 면을 가까이에서 본 컷",
+        "description": "광원이 닿는 방향에 따라 아쿠아 블루 스톤의 면과 색이 달라집니다."
+      }
+    }
+  },
+  "GVR0sCpCwznagc7RlrUr": {
+    "basePath": "/products/editorial/catalog-v1/GVR0sCpCwznagc7RlrUr",
+    "hero": {
+      "title": "실버 톤 커플 밴드 세트",
+      "alt": "나란히 놓인 두 손에 심플한 밴드를 하나씩 착용한 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "두 손에 놓이는 간결한 밴드",
+        "alt": "두 사람이 한 손씩 내밀어 실버 톤 밴드를 보여주는 모습",
+        "description": "같은 형태의 밴드를 하나씩 끼웠을 때 손 위에서의 비율을 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "나란히 놓은 두 반지",
+        "alt": "매끈한 밴드 반지 두 개를 포개듯 놓은 상품컷",
+        "description": "폭이 조금 다른 두 반지의 모양과 단정한 가장자리가 보입니다."
+      },
+      "construction": {
+        "title": "부드럽게 마감한 밴드 가장자리",
+        "alt": "두 반지의 가장자리와 안쪽 면 확대",
+        "description": "평평한 밴드 바깥면에서 안쪽으로 이어지는 경계를 가까이에서 확인할 수 있습니다."
+      },
+      "texture": {
+        "title": "빛이 고르게 이어지는 은빛 표면",
+        "alt": "은빛 밴드 반지의 매끄러운 면 확대",
+        "description": "장식 없이 이어진 은빛 표면에 가는 빛이 반사됩니다."
+      }
+    }
+  },
+  "uu9sEJlHxx4pv0HgNvFe": {
+    "basePath": "/products/editorial/catalog-v1/uu9sEJlHxx4pv0HgNvFe",
+    "hero": {
+      "title": "그린 스톤 펜던트 목걸이",
+      "alt": "목선 중앙에 그린 스톤 펜던트를 착용한 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "목선 아래로 놓이는 타원 펜던트",
+        "alt": "검은 상의 위로 초록색 타원 펜던트가 놓인 모습",
+        "description": "가느다란 체인 가운데 타원 펜던트가 자연스럽게 내려옵니다."
+      },
+      "angle": {
+        "title": "체인과 초록 타원 스톤",
+        "alt": "따뜻한 금빛 체인 아래 초록색 스톤을 늘어뜨린 상품컷",
+        "description": "금빛 체인과 짙은 초록 스톤이 만나는 자리, 펜던트의 폭이 보입니다."
+      },
+      "construction": {
+        "title": "타원 스톤을 잡는 네 귀퉁이",
+        "alt": "초록색 타원 스톤과 금빛 고정발 확대",
+        "description": "작은 금빛 고정발이 타원 스톤 가장자리를 잡고 있습니다."
+      },
+      "texture": {
+        "title": "빛을 받는 초록 스톤의 각면",
+        "alt": "초록 스톤의 짙고 옅은 반사면 확대",
+        "description": "스톤의 각진 면에서 서로 다른 농도의 초록빛을 볼 수 있습니다."
+      }
+    }
+  },
+  "wTDhjtoaHwZ5Yk5e0NSe": {
+    "basePath": "/products/editorial/catalog-v1/wTDhjtoaHwZ5Yk5e0NSe",
+    "hero": {
+      "title": "클래식 오프화이트 진주 목걸이",
+      "alt": "목선을 따라 오프화이트 진주 목걸이를 착용한 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "목선에서 이어지는 진주 한 줄",
+        "alt": "목둘레에 진주 한 줄을 착용한 모습",
+        "description": "고르게 연결된 둥근 진주가 목선 아래를 따라 부드럽게 놓입니다."
+      },
+      "angle": {
+        "title": "원을 그리는 오프화이트 진주",
+        "alt": "오프화이트 진주목걸이 한 줄을 원형으로 놓은 컷",
+        "description": "줄을 따라 이어지는 둥근 진주와 끝의 작은 연결부가 보입니다."
+      },
+      "construction": {
+        "title": "줄 끝을 이어 주는 잠금",
+        "alt": "오프화이트 진주 옆의 작은 은빛 잠금 장치 확대",
+        "description": "양쪽 끝의 작은 잠금이 한 줄의 진주를 연결합니다."
+      },
+      "texture": {
+        "title": "진주의 부드러운 빛",
+        "alt": "서로 맞닿은 오프화이트 진주의 잔잔한 반사 확대",
+        "description": "부드러운 빛 아래에서 둥근 표면마다 하이라이트가 조금씩 다르게 보입니다."
+      }
+    }
+  },
+  "zngESLhToopx2hRTLo1l": {
+    "basePath": "/products/editorial/catalog-v1/zngESLhToopx2hRTLo1l",
+    "hero": {
+      "title": "블랙 멀티툴 키트",
+      "alt": "캠핑 작업대 위에 검은 파우치와 접이식 멀티툴을 놓은 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "파우치에 담아 둔 크기",
+        "alt": "작업대에서 검은 파우치를 가볍게 잡은 모습",
+        "description": "파우치를 손에 들었을 때 폭과 두께를 대략 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "파우치와 도구의 배치",
+        "alt": "검은 파우치와 도구를 나란히 둔 제품컷",
+        "description": "작은 검은 파우치와 함께 놓인 도구의 모양을 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "플라이어의 연결부",
+        "alt": "플라이어 머리와 검은 손잡이가 만나는 부분 확대",
+        "description": "금속 머리와 어두운 손잡이가 이어지는 연결부가 보입니다."
+      },
+      "texture": {
+        "title": "파우치의 매트한 겉면",
+        "alt": "검은 파우치 표면과 지퍼 주변 봉제 확대",
+        "description": "파우치의 매트한 직물 위로 지퍼 가장자리 봉제선이 이어집니다."
+      }
+    }
+  },
+  "8kEJjTpWOhtgzpqhIobz": {
+    "basePath": "/products/editorial/catalog-v1/8kEJjTpWOhtgzpqhIobz",
+    "hero": {
+      "title": "그린 돔 캠핑 텐트",
+      "alt": "숲가 캠핑장에 낮은 그린 돔 텐트를 펼친 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "사람이 옆에 섰을 때의 높이",
+        "alt": "그린 텐트 옆에 성인이 서 있는 연출컷",
+        "description": "사람과 함께 보이는 장면에서 설치된 텐트의 높이와 폭을 가늠할 수 있습니다."
+      },
+      "angle": {
+        "title": "돔 형태와 입구의 방향",
+        "alt": "앞에서 비스듬히 본 그린 돔 텐트",
+        "description": "모서리에서 정상까지 이어지는 돔의 곡선과 정면 입구의 위치가 보입니다."
+      },
+      "construction": {
+        "title": "입구를 따라 이어지는 선",
+        "alt": "텐트 입구 둘레의 초록색 봉제선 확대",
+        "description": "짙은 초록 가장자리를 따라 입구와 겉면이 연결되는 선이 보입니다."
+      },
+      "texture": {
+        "title": "초록 겉감과 이어진 봉제",
+        "alt": "그린 텐트 겉감의 고운 결 확대",
+        "description": "빛이 닿는 초록색 표면에 고운 직물 결이 보입니다."
+      }
+    }
+  },
+  "m80ao1uFSEUr1IbQFVe9": {
+    "basePath": "/products/editorial/catalog-v1/m80ao1uFSEUr1IbQFVe9",
+    "hero": {
+      "title": "블랙 아웃도어 백팩",
+      "alt": "숲길 입구에서 검은 배낭을 멘 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "등에 놓이는 세로형 가방",
+        "alt": "검은 아웃도어 백팩을 등 뒤에서 비스듬히 본 모습",
+        "description": "등에 올려 멨을 때 몸체가 어깨에서 허리 쪽으로 얼마나 내려오는지 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "세로로 긴 몸체와 검은 끈",
+        "alt": "검은 배낭 정면과 교차 끈이 보이는 컷",
+        "description": "세로로 긴 몸체 위에서 검은 끈이 교차하는 모양을 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "앞면을 가로지르는 조임 끈",
+        "alt": "검은 백팩 앞쪽의 교차 끈과 고정 고리 확대",
+        "description": "앞면을 지나는 교차 끈이 작은 고리에 연결되는 부분이 보입니다."
+      },
+      "texture": {
+        "title": "검은 겉감과 봉제선",
+        "alt": "매트한 검은 직물과 박음질 확대",
+        "description": "겉면의 잔잔한 직물 결과 봉제선이 가까이에서 드러납니다."
+      }
+    }
+  },
+  "GkKIguxWbAquzbIu2YqB": {
+    "basePath": "/products/editorial/catalog-v1/GkKIguxWbAquzbIu2YqB",
+    "hero": {
+      "title": "차콜 트레킹 부츠",
+      "alt": "돌길에서 짙은 차콜 부츠를 신고 서 있는 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "발목까지 감싸는 부츠",
+        "alt": "하이킹 바지 아래로 올라오는 차콜 부츠",
+        "description": "발목 가까이 올라오는 깊이와 양옆 밑창 모양을 확인할 수 있습니다."
+      },
+      "angle": {
+        "title": "옆면과 아웃솔을 본 제품컷",
+        "alt": "차콜 부츠의 끈, 패널과 검은 밑창이 보이는 컷",
+        "description": "겉면 패널의 배치와 검은 아웃솔의 윤곽이 보입니다."
+      },
+      "construction": {
+        "title": "끈 고리와 겉면 패널",
+        "alt": "끈을 잡는 고리 주변의 짙은 패널 연결부 확대",
+        "description": "겉감 패널이 고리 주변을 여러 겹 감싸고 바닥 가장자리로 이어집니다."
+      },
+      "texture": {
+        "title": "차콜 표면과 낮은 광택",
+        "alt": "차콜 겉감과 바느질의 잔결 확대",
+        "description": "짙은 표면의 결과 낮은 광택을 가까이에서 확인할 수 있습니다."
+      }
+    }
+  }
+}

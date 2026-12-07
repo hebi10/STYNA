@@ -554,10 +554,10 @@ export default function OrderCartPage() {
             </div>
           </div>
 
-          {/* 결제 정보 */}
+          {/* 주문 요약 */}
           <div className={styles.paymentSummary}>
             <div className={styles.summaryContent}>
-              <h3 className={styles.summaryTitle}>결제 정보</h3>
+              <h3 className={styles.summaryTitle}>주문 요약</h3>
               
               <div className={styles.summaryItems}>
                 <div className={styles.summaryItem}>
@@ -596,7 +596,7 @@ export default function OrderCartPage() {
               <div className={styles.summaryDivider} />
               
               <div className={styles.totalAmount}>
-                <span className={styles.totalLabel}>최종 결제금액</span>
+                <span className={styles.totalLabel}>데모 주문 금액</span>
                 <span className={styles.totalValue}>
                   {finalAmount.toLocaleString()}원
                 </span>
@@ -608,7 +608,7 @@ export default function OrderCartPage() {
                   onClick={handleCheckout}
                   disabled={selectedItems.length === 0}
                 >
-                  {finalAmount.toLocaleString()}원 결제하기
+                  데모 주문서 열기
                 </button>
                 
                 <Link href="/recommend" className={styles.backButton}>

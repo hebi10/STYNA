@@ -79,6 +79,8 @@
     "events:publication:publish": "node scripts/event-publication.js publish",
     "events:publication:rollback": "node scripts/event-publication.js rollback",
     "events:publication:seed-emulator": "node scripts/event-publication-emulator-seed.js",
+    "events:winter:validate": "node scripts/winter-event-campaign.js validate",
+    "events:winter:seed-emulator": "node scripts/winter-event-campaign.js seed-emulator",
     "style-now:manifest:validate": "node scripts/style-now-manifest.js validate",
     "style-now:assets:normalize": "node scripts/style-now-assets.js normalize",
     "style-now:assets:validate": "node scripts/style-now-assets.js validate",

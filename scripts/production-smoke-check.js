@@ -13,7 +13,7 @@ const pageChecks = [
   {
     path: '/auth/login',
     expected: [
-      'PORTFOLIO DEMO',
+      '체험 모드로 바로 둘러보기',
       '일반 사용자 체험',
       '관리자 페이지 체험',
     ],

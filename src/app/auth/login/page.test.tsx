@@ -3,6 +3,7 @@ import { resolve } from 'path';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import LoginPage from './page';
 import { useAuth } from '@/context/authProvider';
+import { PRODUCT_INTENT_STORAGE_KEY } from '@/shared/utils/productIntent';
 
 const replace = jest.fn();
 const login = jest.fn();
@@ -80,6 +81,7 @@ describe('LoginPage transition feedback', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    sessionStorage.removeItem(PRODUCT_INTENT_STORAGE_KEY);
     window.scrollTo = jest.fn();
     window.history.pushState({}, '', '/auth/login');
     (useAuth as jest.Mock).mockReturnValue({
@@ -145,6 +147,58 @@ describe('LoginPage transition feedback', () => {
   });
 
   test.each([
+    ['buy', '로그인 후 선택한 옵션으로 데모 주문을 계속합니다.'],
+    ['cart', '로그인 후 선택한 옵션을 장바구니에 담습니다.'],
+  ] as const)('shows the saved product and destination for %s without consuming it', (action, message) => {
+    const pathname = '/products/product-1/';
+    const target = `${pathname}?resumeIntent=1`;
+    const payload = JSON.stringify({
+      action,
+      productId: 'product-1',
+      productName: '테리 폴로 셔츠',
+      pathname,
+      size: 'M',
+      color: 'blue',
+      quantity: 1,
+      version: 1,
+      createdAt: Date.now(),
+    });
+    sessionStorage.setItem(PRODUCT_INTENT_STORAGE_KEY, payload);
+    window.history.pushState({}, '', `/auth/login?redirect=${encodeURIComponent(target)}`);
+
+    render(<LoginPage />);
+
+    expect(screen.getByText('테리 폴로 셔츠')).toBeInTheDocument();
+    expect(screen.getByText(message)).toBeInTheDocument();
+    expect(sessionStorage.getItem(PRODUCT_INTENT_STORAGE_KEY)).toBe(payload);
+  });
+
+  test.each([
+    '/products/different-product/?resumeIntent=1',
+    '/products/product-1/',
+    'https://evil.example/products/product-1/?resumeIntent=1',
+  ])('does not apply a saved product context to %s', (target) => {
+    const payload = JSON.stringify({
+      action: 'buy',
+      productId: 'product-1',
+      productName: '테리 폴로 셔츠',
+      pathname: '/products/product-1/',
+      size: 'M',
+      color: 'blue',
+      quantity: 1,
+      version: 1,
+      createdAt: Date.now(),
+    });
+    sessionStorage.setItem(PRODUCT_INTENT_STORAGE_KEY, payload);
+    window.history.pushState({}, '', `/auth/login?redirect=${encodeURIComponent(target)}`);
+
+    render(<LoginPage />);
+
+    expect(screen.queryByText('테리 폴로 셔츠')).not.toBeInTheDocument();
+    expect(sessionStorage.getItem(PRODUCT_INTENT_STORAGE_KEY)).toBe(payload);
+  });
+
+  test.each([
     'https://evil.example/path',
     '//evil.example/path',
     '/\\evil.example/path',
@@ -175,7 +229,6 @@ describe('LoginPage transition feedback', () => {
 
     render(<LoginPage />);
 
-    expect(screen.getByText('PORTFOLIO DEMO')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: '체험 모드로 바로 둘러보기' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '일반 사용자 체험' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '관리자 페이지 체험' })).toBeInTheDocument();
@@ -256,9 +309,21 @@ describe('LoginPage transition feedback', () => {
 
     render(<LoginPage />);
 
-    expect(screen.queryByText('PORTFOLIO DEMO')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: '체험 모드로 바로 둘러보기' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: '일반 사용자 체험' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: '관리자 페이지 체험' })).not.toBeInTheDocument();
+  });
+
+  test('places the mobile account and demo actions before the project introduction in document order', () => {
+    process.env.NEXT_PUBLIC_ENABLE_DEMO_LOGIN = 'true';
+
+    render(<LoginPage />);
+
+    const demoButton = screen.getByRole('button', { name: '관리자 페이지 체험' });
+    const introduction = screen.getByText(/포트폴리오용 패션 커머스 프로젝트/);
+
+    expect(screen.getByRole('heading', { name: '계정으로 로그인', level: 1 })).toBeInTheDocument();
+    expect(demoButton.compareDocumentPosition(introduction) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   test('announces authentication errors', () => {

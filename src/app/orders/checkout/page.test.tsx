@@ -4,7 +4,6 @@ import CheckoutPage from './page';
 import { useAuth } from '@/context/authProvider';
 import { useCoupon } from '@/context/couponProvider';
 import { OrderService } from '@/shared/services/orderService';
-import { buildDemoDataNotice } from '@/shared/constants/commercePolicy';
 
 const mockPush = jest.fn();
 const mockRefreshUserCoupons = jest.fn();
@@ -126,7 +125,7 @@ describe('CheckoutPage recovery state', () => {
     expect(screen.getByRole('link', { name: '장바구니로 돌아가기' })).toHaveAttribute('href', '/orders/cart');
   });
 
-  test('shows manual delivery address fields without saved addresses and enables saving by default', async () => {
+  test('shows manual delivery address fields without saving to the address book by default', async () => {
     sessionStorage.setItem('orderData', JSON.stringify({
       items: [{
         productId: 'product-1',
@@ -142,7 +141,7 @@ describe('CheckoutPage recovery state', () => {
 
     expect(await screen.findByRole('heading', { name: '배송 주소' })).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: '받는 분' })).toBeInTheDocument();
-    expect(screen.getByRole('checkbox', { name: '입력한 배송지 저장하기' })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: '입력한 배송지를 내 배송지에 추가' })).not.toBeChecked();
     expect(screen.queryByText('등록된 배송지가 없습니다')).not.toBeInTheDocument();
   });
 
@@ -164,7 +163,8 @@ describe('CheckoutPage recovery state', () => {
     const productAmountRow = (await screen.findByText('상품 금액')).parentElement;
     expect(productAmountRow).toHaveTextContent('상품 금액79,000원');
     expect(screen.getByText('상품 할인').parentElement).toHaveTextContent('상품 할인-20,000원');
-    expect(screen.getByRole('button', { name: '59,000원 주문 접수하기' })).toBeInTheDocument();
+    expect(screen.getByText('데모 주문 금액').parentElement).toHaveTextContent('59,000원');
+    expect(screen.getByRole('button', { name: '데모 주문 기록하기' })).toBeInTheDocument();
   });
 
   test('discloses the exact demo payment and Firebase persistence boundary', async () => {
@@ -181,7 +181,14 @@ describe('CheckoutPage recovery state', () => {
 
     const { container } = render(<CheckoutPage />);
 
-    expect(await screen.findByText(buildDemoDataNotice())).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: '데모 주문서' })).toBeInTheDocument();
+    const addressNotice = screen.getByText(/배송지 정보는 주문 내역과 함께 Firebase에 저장됩니다/);
+    expect(addressNotice).toHaveTextContent('내 배송지에 추가하는 것은 선택 사항입니다.');
+    const addressInput = screen.getByRole('textbox', { name: '받는 분' });
+    expect(addressNotice.compareDocumentPosition(addressInput)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(screen.getByRole('button', { name: '데모 주문 기록하기' })).toHaveAccessibleDescription(
+      '실제 결제·배송 없이 데모 주문만 기록합니다.',
+    );
     expect(container.textContent).not.toMatch(
       /카카오페이|네이버페이|페이코|토스페이|구매.*1%/,
     );
@@ -211,8 +218,9 @@ describe('CheckoutPage recovery state', () => {
     fireEvent.change(screen.getByRole('textbox', { name: '주소' }), {
       target: { value: '서울시 강남구' },
     });
-    fireEvent.click(screen.getByRole('checkbox', { name: '결제 진행 동의' }));
-    fireEvent.click(screen.getByRole('button', { name: /주문 접수하기/ }));
+    fireEvent.click(screen.getByRole('checkbox', { name: '입력한 배송지를 내 배송지에 추가' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: '데모 주문 기록에 동의합니다' }));
+    fireEvent.click(screen.getByRole('button', { name: '데모 주문 기록하기' }));
 
     await waitFor(() => expect(OrderService.createOrder).toHaveBeenCalledTimes(1));
     expect(updateDoc).toHaveBeenCalledTimes(1);
@@ -242,11 +250,17 @@ describe('CheckoutPage recovery state', () => {
     fireEvent.change(screen.getByRole('textbox', { name: '주소' }), {
       target: { value: '서울시 강남구' },
     });
-    fireEvent.click(screen.getByRole('checkbox', { name: '입력한 배송지 저장하기' }));
-    fireEvent.click(screen.getByRole('checkbox', { name: '결제 진행 동의' }));
-    fireEvent.click(screen.getByRole('button', { name: /주문 접수하기/ }));
+    fireEvent.click(screen.getByRole('checkbox', { name: '데모 주문 기록에 동의합니다' }));
+    fireEvent.click(screen.getByRole('button', { name: '데모 주문 기록하기' }));
 
-    await waitFor(() => expect(OrderService.createOrder).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(OrderService.createOrder).toHaveBeenCalledWith(
+      expect.objectContaining({
+        deliveryAddress: expect.objectContaining({
+          recipient: '구매자',
+          address: '서울시 강남구',
+        }),
+      }),
+    ));
     expect(updateDoc).not.toHaveBeenCalled();
   });
 
@@ -438,9 +452,9 @@ describe('CheckoutPage recovery state', () => {
 
     render(<CheckoutPage />);
 
-    fireEvent.click(await screen.findByRole('checkbox', { name: '결제 진행 동의' }));
+    fireEvent.click(await screen.findByRole('checkbox', { name: '데모 주문 기록에 동의합니다' }));
     expect(screen.getByRole('alert')).toHaveTextContent(message);
-    const submitButton = screen.getByRole('button', { name: /주문 접수하기/ });
+    const submitButton = screen.getByRole('button', { name: '데모 주문 기록하기' });
     expect(submitButton).toBeDisabled();
     fireEvent.click(submitButton);
     expect(OrderService.createOrder).not.toHaveBeenCalled();
@@ -470,9 +484,9 @@ describe('CheckoutPage recovery state', () => {
 
     render(<CheckoutPage />);
 
-    fireEvent.click(await screen.findByRole('checkbox', { name: '결제 진행 동의' }));
+    fireEvent.click(await screen.findByRole('checkbox', { name: '데모 주문 기록에 동의합니다' }));
     expect(screen.getByRole('alert')).toHaveTextContent('저장된 쿠폰을 확인할 수 없습니다');
-    expect(screen.getByRole('button', { name: /주문 접수하기/ })).toBeDisabled();
+    expect(screen.getByRole('button', { name: '데모 주문 기록하기' })).toBeDisabled();
 
     fireEvent.change(screen.getByLabelText('쿠폰 선택'), { target: { value: '' } });
     await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument());
@@ -485,7 +499,7 @@ describe('CheckoutPage recovery state', () => {
     fireEvent.change(screen.getByRole('textbox', { name: '주소' }), {
       target: { value: '서울시 강남구' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /주문 접수하기/ }));
+    fireEvent.click(screen.getByRole('button', { name: '데모 주문 기록하기' }));
 
     await waitFor(() => expect(OrderService.createOrder).toHaveBeenCalledWith(
       expect.objectContaining({ selectedCoupon: undefined }),
@@ -585,7 +599,7 @@ describe('CheckoutPage recovery state', () => {
     await waitFor(() => expect(mockPush).toHaveBeenCalledWith('/orders/complete?orderId=order-navigation-delay'));
     const completionLink = await screen.findByRole('link', { name: '주문 완료 화면으로 이동' });
     expect(completionLink).toHaveAttribute('href', '/orders/complete?orderId=order-navigation-delay');
-    const submitButton = screen.getByRole('button', { name: /주문 접수/ });
+    const submitButton = screen.getByRole('button', { name: '데모 주문 기록 완료' });
     expect(submitButton).toBeDisabled();
     fireEvent.click(submitButton);
     expect(OrderService.createOrder).toHaveBeenCalledTimes(1);
@@ -614,7 +628,7 @@ describe('CheckoutPage recovery state', () => {
 
     const completionLink = await screen.findByRole('link', { name: '주문 완료 화면으로 이동' });
     expect(completionLink).toHaveAttribute('href', '/orders/complete?orderId=order-navigation-failure');
-    const submitButton = screen.getByRole('button', { name: /주문 접수/ });
+    const submitButton = screen.getByRole('button', { name: '데모 주문 기록 완료' });
     expect(submitButton).toBeDisabled();
     fireEvent.click(submitButton);
     expect(OrderService.createOrder).toHaveBeenCalledTimes(1);
@@ -662,8 +676,8 @@ async function submitManualAddressOrder() {
   fireEvent.change(screen.getByRole('textbox', { name: '주소' }), {
     target: { value: '서울시 강남구' },
   });
-  fireEvent.click(screen.getByRole('checkbox', { name: '결제 진행 동의' }));
-  fireEvent.click(screen.getByRole('button', { name: /주문 접수하기/ }));
+  fireEvent.click(screen.getByRole('checkbox', { name: '데모 주문 기록에 동의합니다' }));
+  fireEvent.click(screen.getByRole('button', { name: '데모 주문 기록하기' }));
 }
 
 function createDeferred<T>() {

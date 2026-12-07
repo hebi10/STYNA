@@ -113,7 +113,7 @@ describe('OrderCartPage policy copy', () => {
     render(<OrderCartPage />);
 
     expect(await screen.findByRole('heading', { level: 1, name: '장바구니' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { level: 1, name: '주문/결제' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 1, name: '데모 주문서' })).not.toBeInTheDocument();
   });
 
   test('shows a busy status while authentication is being checked without navigating', () => {
@@ -132,7 +132,7 @@ describe('OrderCartPage policy copy', () => {
       name: '로그인 상태를 확인하고 있습니다.',
     })).toBeInTheDocument();
     expect(screen.queryByText('장바구니를 보려면 로그인이 필요합니다')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /결제하기/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '데모 주문서 열기' })).not.toBeInTheDocument();
     expect(mockPush).not.toHaveBeenCalled();
     expectSignedOutCartInteractionsToBeUnavailable();
   });
@@ -158,7 +158,7 @@ describe('OrderCartPage policy copy', () => {
       '/auth/login?redirect=/orders/cart',
     );
     expect(screen.getByRole('link', { name: '쇼핑 계속하기' })).toHaveAttribute('href', '/products');
-    expect(screen.queryByRole('button', { name: /결제하기/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '데모 주문서 열기' })).not.toBeInTheDocument();
     expect(mockPush).not.toHaveBeenCalled();
     expectSignedOutCartInteractionsToBeUnavailable();
   });
@@ -234,7 +234,8 @@ describe('OrderCartPage policy copy', () => {
     const productAmountRow = (await screen.findByText('상품금액')).parentElement;
     expect(productAmountRow).toHaveTextContent('상품금액79,000원');
     expect(screen.getByText('상품할인').parentElement).toHaveTextContent('상품할인-20,000원');
-    expect(screen.getByRole('button', { name: '59,000원 결제하기' })).toBeInTheDocument();
+    expect(screen.getByText('데모 주문 금액').parentElement).toHaveTextContent('59,000원');
+    expect(screen.getByRole('button', { name: '데모 주문서 열기' })).toBeInTheDocument();
   });
 
   test('adds a usable coupon outside the overview through the full order lookup', async () => {
@@ -285,7 +286,7 @@ describe('OrderCartPage policy copy', () => {
 
     await waitFor(() => expect(mockGetAvailableCouponsForOrder).toHaveBeenCalledWith(61000));
     expect(await screen.findByRole('alert')).toHaveTextContent('쿠폰 없이 주문하려면');
-    fireEvent.click(screen.getByRole('button', { name: /결제하기/ }));
+    fireEvent.click(screen.getByRole('button', { name: '데모 주문서 열기' }));
 
     expect(screen.getByRole('alert')).toHaveTextContent('쿠폰 없이 주문하려면');
     expect(mockPush).not.toHaveBeenCalledWith('/orders/checkout');

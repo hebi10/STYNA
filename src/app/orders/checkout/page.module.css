@@ -300,7 +300,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 40px;
+  min-height: 44px;
   padding-top: 0.25rem;
   color: var(--black);
   font-size: 0.875rem;
@@ -330,14 +330,14 @@
   background-color: var(--off-white);
 }
 
-/* 결제 수단 */
 .paymentNotice {
-  margin: -0.25rem 0 0.875rem;
-  color: var(--text-subtle);
-  font-size: 0.8125rem;
-  line-height: 1.5;
+  margin: 0 0 0.875rem;
+  color: var(--text);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
 }
 
+/* 결제 수단 */
 .paymentMethods {
   display: flex;
   flex-wrap: wrap;
@@ -562,7 +562,7 @@
   align-items: center;
   gap: 0.5rem;
   cursor: pointer;
-  min-height: 40px;
+  min-height: 44px;
   margin-bottom: 0.875rem;
   padding: 0.625rem 0.75rem;
   border: 1px solid var(--line);

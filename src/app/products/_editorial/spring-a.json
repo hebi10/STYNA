@@ -1,0 +1,147 @@
+{
+  "style-now-spring-01": {
+    "basePath": "/products/editorial/catalog-v1/style-now-spring-01",
+    "hero": {
+      "title": "라이트 트렌치 재킷",
+      "alt": "봄날의 라이트 베이지 상품 착용 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "허리 벨트로 잡은 트렌치 실루엣",
+        "alt": "허리 벨트로 잡은 트렌치 실루엣을 보여주는 착용 장면",
+        "description": "허리의 얇은 벨트와 아래로 곧게 떨어지는 밑단을 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "다른 각도에서 보는 디테일",
+        "alt": "정면 3/4 마네킹 착장",
+        "description": "기존 상품 사진에서 라이트 베이지 색상과 전체 형태를 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "앞여밈과 허리 벨트",
+        "alt": "앞여밈과 허리 벨트 확대",
+        "description": "앞섶을 덮는 여밈과 허리선을 가로지르는 벨트의 위치가 드러납니다."
+      },
+      "texture": {
+        "title": "밀도 있는 코튼 나일론",
+        "alt": "밀도 있는 코튼 나일론 소재 확대",
+        "description": "밝은 베이지 원단과 벨트 가장자리의 촘촘한 박음선을 확인할 수 있습니다."
+      }
+    }
+  },
+  "style-now-spring-02": {
+    "basePath": "/products/editorial/catalog-v1/style-now-spring-02",
+    "hero": {
+      "title": "파스텔 코튼 가디건",
+      "alt": "봄날의 블러시 핑크 상품 착용 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "편하게 떨어지는 가디건 핏",
+        "alt": "편하게 떨어지는 가디건 핏을 보여주는 착용 장면",
+        "description": "어깨부터 밑단까지 자연스럽게 내려오는 길이와 소매 볼륨을 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "다른 각도에서 보는 디테일",
+        "alt": "앞면을 살린 평면 플랫레이",
+        "description": "기존 상품 사진에서 블러시 핑크 색상과 전체 형태를 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "브이넥 아래 작은 단추",
+        "alt": "브이넥 아래 작은 단추 확대",
+        "description": "목을 따라 좁아지는 브이넥에서 작은 단추 여밈으로 이어집니다."
+      },
+      "texture": {
+        "title": "파인 코튼의 잔잔한 짜임",
+        "alt": "파인 코튼의 잔잔한 짜임 소재 확대",
+        "description": "표면에 반복된 고운 코와 소매 끝의 골지 마감을 가까이에서 볼 수 있습니다."
+      }
+    }
+  },
+  "style-now-spring-03": {
+    "basePath": "/products/editorial/catalog-v1/style-now-spring-03",
+    "hero": {
+      "title": "스트라이프 옥스퍼드 셔츠",
+      "alt": "봄날의 스카이 블루와 화이트 상품 착용 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "여유 있는 셔츠 어깨와 몸판",
+        "alt": "여유 있는 셔츠 어깨와 몸판을 보여주는 착용 장면",
+        "description": "사선으로 섰을 때 드롭 숄더와 몸판에 남는 여유가 보입니다."
+      },
+      "angle": {
+        "title": "다른 각도에서 보는 디테일",
+        "alt": "소매를 자연스럽게 접은 행거 정면",
+        "description": "기존 상품 사진에서 스카이 블루와 화이트 색상과 전체 형태를 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "가는 스트라이프와 커프스",
+        "alt": "가는 스트라이프와 커프스 확대",
+        "description": "몸판의 세로 줄무늬가 방향을 달리한 커프스와 맞닿고 단추가 소맷부리를 닫습니다."
+      },
+      "texture": {
+        "title": "곡선 밑단의 옥스퍼드 조직",
+        "alt": "곡선 밑단의 옥스퍼드 조직 소재 확대",
+        "description": "가느다란 배색 줄과 둥근 밑단의 봉제선을 가까이에서 볼 수 있습니다."
+      }
+    }
+  },
+  "style-now-spring-04": {
+    "basePath": "/products/editorial/catalog-v1/style-now-spring-04",
+    "hero": {
+      "title": "아이보리 새틴 블라우스",
+      "alt": "봄날의 웜 아이보리 상품 착용 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "부드럽게 흐르는 블라우스",
+        "alt": "부드럽게 흐르는 블라우스을 보여주는 착용 장면",
+        "description": "앞목에서 내려오는 주름과 소매 끝에 모이는 볼륨을 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "다른 각도에서 보는 디테일",
+        "alt": "상반신 마네킹의 비스듬한 측면",
+        "description": "기존 상품 사진에서 웜 아이보리 색상과 전체 형태를 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "드레이프 넥과 넓은 커프스",
+        "alt": "드레이프 넥과 넓은 커프스 확대",
+        "description": "천이 자연스럽게 겹쳐지는 목선과 주름을 모아주는 넓은 커프스가 보입니다."
+      },
+      "texture": {
+        "title": "매트 새틴의 은은한 빛",
+        "alt": "매트 새틴의 은은한 빛 소재 확대",
+        "description": "새틴 표면의 잔잔한 광택과 커프스 위쪽의 고운 주름을 확인할 수 있습니다."
+      }
+    }
+  },
+  "style-now-spring-05": {
+    "basePath": "/products/editorial/catalog-v1/style-now-spring-05",
+    "hero": {
+      "title": "민트 리브 니트",
+      "alt": "봄날의 파우더 민트 상품 착용 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "몸선을 따라가는 슬림한 핏",
+        "alt": "몸선을 따라가는 슬림한 핏을 보여주는 착용 장면",
+        "description": "몸판과 긴 소매가 몸선을 따라 가까이 떨어집니다."
+      },
+      "angle": {
+        "title": "다른 각도에서 보는 디테일",
+        "alt": "접지 않고 형태를 세운 정면 제품컷",
+        "description": "기존 상품 사진에서 파우더 민트 색상과 전체 형태를 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "가로로 넓게 열린 보트넥",
+        "alt": "가로로 넓게 열린 보트넥 확대",
+        "description": "얇게 마감한 목둘레가 어깨를 향해 넓게 열립니다."
+      },
+      "texture": {
+        "title": "파우더 민트의 가는 골지",
+        "alt": "파우더 민트의 가는 골지 소재 확대",
+        "description": "원단의 골이 소매 끝까지 일정하게 이어지는 모습을 가까이에서 볼 수 있습니다."
+      }
+    }
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "style-now-autumn-01": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-01",
+    "hero": {
+      "title": "카멜 클래식 트렌치코트",
+      "alt": "석재 건물 옆에서 카멜 트렌치코트를 입고 걷는 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "종아리까지 이어지는 길이",
+        "alt": "카멜 트렌치코트를 정면에서 입은 모습",
+        "description": "어깨에서 종아리까지 길게 내려오는 실루엣을 확인할 수 있습니다."
+      },
+      "angle": {
+        "title": "마네킹에서 본 코트의 형태",
+        "alt": "더블 여밈과 길게 내려오는 밑단이 보이는 마네킹컷",
+        "description": "허리 벨트를 뒤로 묶은 상태에서 코트 앞판의 비율을 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "더블 여밈과 가슴 덮개",
+        "alt": "넓은 라펠과 더블 단추, 겹쳐지는 가슴 덮개 확대",
+        "description": "가슴을 덮는 한쪽 덧단 아래로 두 줄 단추가 이어집니다."
+      },
+      "texture": {
+        "title": "코튼 개버딘의 사선 결",
+        "alt": "카멜 개버딘 원단과 가장자리 봉제 확대",
+        "description": "밝은 카멜색 원단에서 가느다란 사선 조직과 정돈된 봉제를 볼 수 있습니다."
+      }
+    }
+  },
+  "style-now-autumn-02": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-02",
+    "hero": {
+      "title": "다크 브라운 빈티지 레더 재킷",
+      "alt": "석재 건물 앞에서 다크 브라운 지퍼 재킷을 입은 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "허리 부근에 닿는 재킷 밑단",
+        "alt": "다크 브라운 레더 재킷을 비스듬히 입은 모습",
+        "description": "소매 폭과 몸판이 허리 부근에서 마무리되는 모습을 확인할 수 있습니다."
+      },
+      "angle": {
+        "title": "가죽 재킷의 옆선",
+        "alt": "마네킹에 걸린 재킷의 가죽 표면과 옆선",
+        "description": "몸판과 소매가 만나는 부분부터 짧은 밑단까지 이어지는 형태가 보입니다."
+      },
+      "construction": {
+        "title": "짧은 칼라와 앞 지퍼",
+        "alt": "가죽 재킷 칼라와 맞물린 앞 지퍼 확대",
+        "description": "목 가까이에서 시작한 지퍼가 몸판 가운데를 따라 내려옵니다."
+      },
+      "texture": {
+        "title": "워시드 양가죽의 주름",
+        "alt": "다크 브라운 양가죽 표면과 접힌 주름 확대",
+        "description": "가죽 표면의 잔결과 자연스럽게 접힌 주름을 가까이에서 볼 수 있습니다."
+      }
+    }
+  },
+  "style-now-autumn-03": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-03",
+    "hero": {
+      "title": "브라운 헤링본 울 재킷",
+      "alt": "가을 도심에서 크림색 이너 위에 헤링본 재킷을 걸친 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "어깨에 남는 여유",
+        "alt": "앞을 열어 크림색 이너와 입은 헤링본 재킷",
+        "description": "어깨선과 몸판이 자연스럽게 여유를 두고 떨어집니다."
+      },
+      "angle": {
+        "title": "앞을 열어 본 재킷",
+        "alt": "단추를 열고 패치 포켓이 드러난 마네킹컷",
+        "description": "앞자락을 열어 라펠과 양쪽 포켓의 위치를 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "싱글 버튼과 패치 포켓",
+        "alt": "재킷 아래쪽 포켓과 한 줄 앞단추 확대",
+        "description": "앞단추는 한 줄로 이어지며 아래쪽에는 원단을 덧댄 포켓이 놓입니다."
+      },
+      "texture": {
+        "title": "브라운과 베이지의 헤링본",
+        "alt": "가까이에서 본 울 혼방 원단의 지그재그 무늬",
+        "description": "브라운색과 베이지색 실이 교차하면서 가느다란 지그재그를 이룹니다."
+      }
+    }
+  },
+  "style-now-autumn-04": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-04",
+    "hero": {
+      "title": "카멜 케이블 니트",
+      "alt": "가을 거리에서 카멜 케이블 니트를 입은 상반신"
+    },
+    "chapters": {
+      "wear": {
+        "title": "몸판과 소매의 여유",
+        "alt": "카멜 케이블 니트를 정면에서 입은 모습",
+        "description": "어깨와 몸판부터 손목까지 자연스럽게 떨어지는 폭을 확인할 수 있습니다."
+      },
+      "angle": {
+        "title": "펼쳐 놓은 케이블 니트",
+        "alt": "소매를 가볍게 접어 펼친 카멜 케이블 니트",
+        "description": "몸판과 소매에서 반복되는 꽈배기 짜임의 배치를 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "둥근 골지 목둘레",
+        "alt": "케이블 무늬가 시작되는 둥근 목둘레 확대",
+        "description": "둥근 골지 목둘레 아래로 굵은 케이블 짜임이 이어집니다."
+      },
+      "texture": {
+        "title": "램스울 코튼의 굵은 짜임",
+        "alt": "카멜 케이블 니트의 굵은 실과 입체적인 표면",
+        "description": "케이블이 교차하는 부분에서 실의 결과 솟아오른 짜임을 볼 수 있습니다."
+      }
+    }
+  },
+  "style-now-autumn-05": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-05",
+    "hero": {
+      "title": "브릭 레드 모크넥 니트",
+      "alt": "가을 석재 건물 앞에서 브릭 레드 모크넥 니트를 입은 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "몸에 단정하게 놓이는 니트",
+        "alt": "브릭 레드 모크넥 니트를 비스듬히 입은 모습",
+        "description": "몸판과 소매가 몸에 닿는 위치, 목을 가볍게 감싸는 높이가 보입니다."
+      },
+      "angle": {
+        "title": "옆에서 바라본 목선",
+        "alt": "목이 드러나는 브릭 레드 니트 마네킹컷",
+        "description": "낮게 솟은 목둘레와 어깨의 완만한 곡선을 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "낮은 모크넥과 골지 마감",
+        "alt": "브릭 레드 모크넥 연결부 확대",
+        "description": "목을 따라 좁게 올라오는 골지 마감이 몸판에 연결됩니다."
+      },
+      "texture": {
+        "title": "파인 메리노 원단의 잔결",
+        "alt": "브릭 레드 메리노 니트 원단 확대",
+        "description": "브릭 레드 실이 고르게 이어지는 짜임을 가까이에서 볼 수 있습니다."
+      }
+    }
+  },
+  "style-now-autumn-06": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-06",
+    "hero": {
+      "title": "가을에 겹쳐 입는 체크 플란넬 셔츠",
+      "alt": "가을 거리에서 크림색 티셔츠에 체크 셔츠를 걸친 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "가볍게 걸쳤을 때의 오버셔츠 핏",
+        "alt": "크림색 티셔츠에 체크 플란넬 셔츠를 걸친 정면 착용컷",
+        "description": "앞을 열어 가볍게 걸쳤을 때 어깨와 몸판의 여유가 드러납니다."
+      },
+      "angle": {
+        "title": "앞을 열어 놓은 체크 셔츠",
+        "alt": "티셔츠 위에 체크 셔츠를 걸친 마네킹 정면",
+        "description": "올리브와 네이비, 크림색이 교차하는 큰 체크의 배치를 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "덮개가 달린 가슴 포켓",
+        "alt": "덮개 포켓과 작은 단추를 가까이에서 본 모습",
+        "description": "가슴 포켓 입구에 덮개를 달고 가운데를 작은 단추로 고정합니다."
+      },
+      "texture": {
+        "title": "브러시드 코튼 플란넬",
+        "alt": "올리브, 네이비, 크림색 플란넬 원단 확대",
+        "description": "큰 체크의 경계와 원단 표면에 고르게 일어난 잔결을 확인할 수 있습니다."
+      }
+    }
+  },
+  "style-now-autumn-07": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-07",
+    "hero": {
+      "title": "더스티 블루 옥스퍼드 셔츠",
+      "alt": "은행나무가 보이는 도심에서 더스티 블루 셔츠를 입은 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "단정한 몸판과 둥근 밑단",
+        "alt": "앞단추를 잠근 블루 옥스퍼드 셔츠의 정면 착용컷",
+        "description": "셔츠를 밖으로 꺼내 입었을 때 몸판의 폭과 둥글게 내려오는 밑단이 보입니다."
+      },
+      "angle": {
+        "title": "펼쳐 놓은 셔츠의 비율",
+        "alt": "더스티 블루 옥스퍼드 셔츠를 펼쳐 놓은 모습",
+        "description": "단추 여밈부터 소매와 밑단까지 이어지는 비율을 한눈에 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "작은 단추로 고정하는 칼라",
+        "alt": "블루 셔츠의 칼라 끝단과 작은 단추 확대",
+        "description": "칼라 끝의 작은 단추가 양쪽 칼라를 몸판에 고정합니다."
+      },
+      "texture": {
+        "title": "블루 코튼 옥스퍼드의 짜임",
+        "alt": "더스티 블루 옥스퍼드 원단 확대",
+        "description": "밝은 실과 푸른 실이 교차하며 만드는 표면의 잔결을 가까이에서 볼 수 있습니다."
+      }
+    }
+  },
+  "style-now-autumn-08": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-08",
+    "hero": {
+      "title": "차콜 와이드 슬랙스",
+      "alt": "가을 도심에서 긴 차콜 슬랙스를 입은 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "발등을 향해 떨어지는 와이드 실루엣",
+        "alt": "차콜 슬랙스의 바짓단과 앞선을 착용한 채 본 모습",
+        "description": "양쪽 다리가 넓게 떨어지고 앞쪽 주름선은 밑단 가까이까지 이어집니다."
+      },
+      "angle": {
+        "title": "허리부터 밑단까지 본 정면",
+        "alt": "차콜 와이드 슬랙스의 허리와 밑단이 보이는 상품컷",
+        "description": "허리단부터 바짓단까지의 폭과 중앙 주름선의 방향이 보입니다."
+      },
+      "construction": {
+        "title": "허리 아래 투턱",
+        "alt": "차콜 슬랙스 허리단과 앞판의 주름 확대",
+        "description": "허리 아래의 두 턱이 접히면서 앞판에 여유가 생깁니다."
+      },
+      "texture": {
+        "title": "차콜 울 레이온 트윌",
+        "alt": "차콜 트윌 원단의 표면과 접힌 부분 확대",
+        "description": "빛을 받는 방향에 따라 차콜 원단의 가는 사선 결이 드러납니다."
+      }
+    }
+  },
+  "style-now-autumn-09": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-09",
+    "hero": {
+      "title": "딥 인디고 스트레이트 데님",
+      "alt": "가을 석재 거리를 배경으로 딥 인디고 데님을 입은 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "밑단까지 이어지는 스트레이트 핏",
+        "alt": "딥 인디고 데님을 허리부터 신발까지 본 착용컷",
+        "description": "무릎에서 밑단까지 큰 폭 변화 없이 아래로 떨어지는 라인을 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "접은 밑단과 인디고 앞판",
+        "alt": "한쪽 밑단을 접어 놓은 스트레이트 데님",
+        "description": "한쪽 밑단을 접은 상태에서 원단 앞면과 안쪽 가장자리를 함께 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "접은 밑단의 셀비지 라인",
+        "alt": "어두운 데님 밑단을 접어 밝은 셀비지 선을 보여주는 확대컷",
+        "description": "밑단을 접으면 안쪽 가장자리를 따라 이어지는 밝은 셀비지 라인이 드러납니다."
+      },
+      "texture": {
+        "title": "딥 인디고 셀비지 데님의 결",
+        "alt": "짙은 인디고 데님 원단 확대",
+        "description": "짙은 데님 위의 고운 사선 결을 가까이에서 볼 수 있습니다."
+      }
+    }
+  },
+  "style-now-autumn-10": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-10",
+    "hero": {
+      "title": "초콜릿 브라운 플리츠 롱스커트",
+      "alt": "따뜻한 창가에서 브라운 플리츠 스커트를 입은 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "발목 위에서 마무리되는 길이",
+        "alt": "브라운 플리츠 스커트의 허리선과 밑단이 드러난 착용컷",
+        "description": "높은 허리선 아래로 옷자락이 넓어지고 발목 위에서 끝납니다."
+      },
+      "angle": {
+        "title": "펼쳐지는 넓은 박스 플리츠",
+        "alt": "브라운 스커트 주름이 부드럽게 펼쳐진 상품컷",
+        "description": "폭이 넓은 주름 사이에 공간이 생기며 옷자락의 모양이 드러납니다."
+      },
+      "construction": {
+        "title": "높은 허리단 아래 큰 주름",
+        "alt": "브라운 스커트의 높은 허리단과 박스 플리츠 확대",
+        "description": "매끄러운 허리단 아래에서 폭이 넓은 박스 플리츠가 시작합니다."
+      },
+      "texture": {
+        "title": "초콜릿 브라운 원단의 표면",
+        "alt": "브라운 울 터치 원단 확대",
+        "description": "원단을 접었을 때 드러나는 잔잔한 결을 가까이에서 볼 수 있습니다."
+      }
+    }
+  }
+}

@@ -1,7 +1,9 @@
 import { StrictMode } from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import ProductDetailClient from './ProductDetailClient';
+import { getProductEditorialStory } from './productEditorialStories';
 import { Product } from '@/shared/types/product';
+import type { Review } from '@/shared/types/review';
 import {
   useRecentProductTracking,
   useWishlistActivity,
@@ -12,7 +14,11 @@ import {
   saveProductIntent,
 } from '@/shared/utils/productIntent';
 
+jest.mock('server-only', () => ({}), { virtual: true });
+
 const loadReviewSummary = jest.fn();
+let productReviews: Review[] = [];
+let reviewError: string | null = null;
 let reviewSummaryByProductId: Record<string, {
   status: 'loading' | 'ready' | 'error';
   summary: {
@@ -66,6 +72,8 @@ jest.mock('@/context/reviewProvider', () => ({
   useReview: () => ({
     reviewSummaryByProductId,
     loadReviewSummary,
+    productReviews,
+    error: reviewError,
   }),
 }));
 
@@ -200,6 +208,8 @@ describe('ProductDetailClient review summary', () => {
     jest.clearAllMocks();
     mockWishlistItems = [];
     mockActivityHooks();
+    productReviews = [];
+    reviewError = null;
     reviewSummaryByProductId = {
       'product-1': {
         status: 'ready',
@@ -220,6 +230,30 @@ describe('ProductDetailClient review summary', () => {
     expect(screen.getByRole('tab', { name: '리뷰 (0)' })).toBeInTheDocument();
     expect(screen.queryByRole('tab', { name: '리뷰 (13)' })).not.toBeInTheDocument();
     expect(loadReviewSummary).toHaveBeenCalledWith('product-1');
+  });
+
+  test('uses standard summary and tab labels for local preview reviews', () => {
+    const demoReviews = {
+      reviews: [],
+      summary: {
+        averageRating: 4.8,
+        totalReviews: 18,
+        ratingDistribution: { 5: 15, 4: 3, 3: 0, 2: 0, 1: 0 },
+        recommendationRate: 100,
+      },
+    };
+
+    const { rerender } = render(<ProductDetailClient product={product} demoReviews={demoReviews} />);
+
+    expect(screen.getByText('4.8 (18개 리뷰)')).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: '리뷰 (18)' })).toBeInTheDocument();
+    expect(screen.queryByText(/데모 리뷰/)).not.toBeInTheDocument();
+
+    reviewError = '리뷰 조회 실패';
+    rerender(<ProductDetailClient product={product} demoReviews={demoReviews} />);
+
+    expect(screen.getByRole('tab', { name: '리뷰 (0)' })).toBeInTheDocument();
+    expect(screen.queryByText('4.8 (18개 리뷰)')).not.toBeInTheDocument();
   });
 
   test('shows a retry-safe summary error without the stale product review count', () => {
@@ -249,6 +283,115 @@ describe('ProductDetailClient detail images', () => {
 
     const detailImage = screen.getByRole('img', { name: '블루 사파이어 칵테일 반지 상세 이미지 1' });
     expect(decodeURIComponent(detailImage.getAttribute('src') || '')).toContain('/detail-ring.webp');
+    expect(screen.queryByRole('region', { name: '상품 디테일' })).not.toBeInTheDocument();
+  });
+
+  test.each([
+    ['01', '롱 구스다운 패딩', '겨울 도심의 롱 구스다운', '앞섶 아래 감춰진 지퍼'],
+    ['03', '더블 울 코트', '길게 떨어지는 차콜 더블 코트', '두 줄 단추와 피크드 라펠'],
+    ['05', '헤비 케이블 니트', '굵게 짠 크림 케이블 니트', '높은 리브 넥과 드롭 숄더'],
+    ['07', '메리노 터틀넥', '미드나이트 블루 메리노 터틀넥', '접힌 터틀넥과 목둘레 연결부'],
+    ['12', '레더 첼시부츠', '블랙 레더 첼시부츠', '신축 패널과 가죽 접합선'],
+    ['16', '패딩 토트백', '아이스 실버 패딩 토트백', '손잡이를 고정하는 봉제선'],
+  ])('shows the editorial chapters and five matching photos in reading order for %s', (number, name, title, constructionTitle) => {
+    const id = `style-now-winter-${number}`;
+    render(<ProductDetailClient product={{ ...product, id, name }} editorialStory={getProductEditorialStory(id)} />);
+
+    const editorial = within(screen.getByRole('region', { name: '상품 디테일' }));
+    const photos = editorial.getAllByRole('img');
+    expect(photos).toHaveLength(5);
+    ['hero', 'wear', 'angle', 'construction', 'texture'].forEach((role, index) => {
+      const image = photos[index];
+      const photoPath = `/products/editorial/winter-2026/${id}/${role}`;
+      const source = image.closest('picture')?.querySelector('source');
+      expect(decodeURIComponent(image.getAttribute('src') || '')).toContain(`${photoPath}.webp`);
+      expect(source).toHaveAttribute('media', '(max-width: 768px)');
+      expect(source).toHaveAttribute('srcset', `${photoPath}-mobile.webp 780w, ${photoPath}.webp 1122w`);
+      expect(image).toHaveAttribute('loading', 'lazy');
+      expect(image).toHaveAccessibleName(expect.stringContaining(name));
+    });
+    expect(editorial.getByRole('heading', { level: 2, name: title })).toBeInTheDocument();
+    const chapterHeadings = editorial.getAllByRole('heading', { level: 3 });
+    expect(chapterHeadings).toHaveLength(4);
+    expect(chapterHeadings[2]).toHaveTextContent(constructionTitle);
+    expect(editorial.getByText('상품을 바탕으로 제작한 연출 이미지입니다.')).toBeInTheDocument();
+    expect(screen.getByText('18K 골드')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name })).toBeInTheDocument();
+  });
+
+  test('loads a versioned editorial path for a product outside the winter collection', () => {
+    const existingStory = getProductEditorialStory('style-now-winter-03');
+    if (!existingStory) {
+      throw new Error('Missing approved coat story fixture');
+    }
+    const basePath = `/products/editorial/catalog-v1/${product.id}`;
+
+    render(<ProductDetailClient product={product} editorialStory={{ ...existingStory, basePath }} />);
+
+    const editorial = within(screen.getByRole('region', { name: '상품 디테일' }));
+    const [hero] = editorial.getAllByRole('img');
+    expect(decodeURIComponent(hero.getAttribute('src') || '')).toContain(`${basePath}/hero.webp`);
+    expect(hero.closest('picture')?.querySelector('source')).toHaveAttribute(
+      'srcset', `${basePath}/hero-mobile.webp 780w, ${basePath}/hero.webp 1122w`,
+    );
+  });
+
+  test('keeps the approved long puffer chapter titles and details', () => {
+    const id = 'style-now-winter-01';
+    render(<ProductDetailClient product={{ ...product, id, name: '롱 구스다운 패딩' }} editorialStory={getProductEditorialStory(id)} />);
+    const editorial = within(screen.getByRole('region', { name: '상품 디테일' }));
+
+    expect(editorial.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
+      '종아리까지 내려오는 길이',
+      '큰 후드와 세로 퀼팅',
+      '앞섶 아래 감춰진 지퍼',
+      '미드나이트 네이비 나일론',
+    ]);
+    expect(editorial.getByText('머리를 둥글게 감싸는 볼륨')).toBeInTheDocument();
+    expect(editorial.getByText('몸판을 따라 길게 내려오는 봉제선')).toBeInTheDocument();
+  });
+
+  test('falls back to the original editorial photo when its mobile variant fails', () => {
+    const id = 'style-now-winter-12';
+    render(<ProductDetailClient product={{ ...product, id, name: '레더 첼시부츠' }} editorialStory={getProductEditorialStory(id)} />);
+    const editorial = within(screen.getByRole('region', { name: '상품 디테일' }));
+    const image = editorial.getByRole('img', { name: '레더 첼시부츠 측면 신축 패널과 가죽 접합선 확대' });
+    const photoPath = `/products/editorial/winter-2026/${id}/construction`;
+    Object.defineProperty(image, 'currentSrc', { value: `https://example.com${photoPath}-mobile.webp` });
+
+    fireEvent.error(image);
+
+    expect(image).toBeInTheDocument();
+    expect(image.closest('picture')?.querySelector('source')).toBeNull();
+    expect(decodeURIComponent(image.getAttribute('src') || '')).toContain(`${photoPath}.webp`);
+    expect(editorial.getAllByRole('img')).toHaveLength(5);
+  });
+
+  test('keeps the other editorial photos and product facts visible if one photo fails to load', () => {
+    const id = 'style-now-winter-12';
+    render(<ProductDetailClient product={{ ...product, id, name: '레더 첼시부츠' }} editorialStory={getProductEditorialStory(id)} />);
+    const editorial = within(screen.getByRole('region', { name: '상품 디테일' }));
+
+    fireEvent.error(editorial.getByRole('img', { name: '레더 첼시부츠 측면 신축 패널과 가죽 접합선 확대' }));
+
+    expect(editorial.getByText('이미지를 불러오지 못했습니다.')).toBeInTheDocument();
+    expect(editorial.getAllByRole('img')).toHaveLength(4);
+    expect(editorial.getByRole('heading', { name: '신축 패널과 가죽 접합선' })).toBeInTheDocument();
+    expect(screen.getByText('18K 골드')).toBeInTheDocument();
+  });
+
+  test('opens the detail tab from the photo gallery link', () => {
+    const id = 'style-now-winter-03';
+    render(<ProductDetailClient product={{ ...product, id, name: '더블 울 코트' }} editorialStory={getProductEditorialStory(id)} />);
+    const link = screen.getByRole('link', { name: '착용컷과 상품 디테일 보기' });
+    expect(link).toHaveAttribute('href', '#product-tab-detail');
+
+    fireEvent.click(screen.getByRole('tab', { name: '사이즈 가이드' }));
+    expect(screen.queryByRole('region', { name: '상품 디테일' })).not.toBeInTheDocument();
+
+    fireEvent.click(link);
+    expect(screen.getByRole('tab', { name: '상품상세' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('region', { name: '상품 디테일' })).toBeInTheDocument();
   });
 
   test('names color swatches for assistive technology', () => {
@@ -381,6 +524,39 @@ describe('ProductDetailClient login intent', () => {
     mockUser = { uid: 'user-1' };
   });
 
+  test.each(['장바구니', '바로구매'])('guides guests to required options before %s login', (buttonName) => {
+    mockUser = null;
+    render(<ProductDetailClient product={product} />);
+
+    const purchaseButton = screen.getByRole('button', { name: buttonName });
+    const sizeButton = screen.getByRole('button', { name: '13호' });
+    const colorButton = screen.getByRole('button', { name: '화이트 골드 색상 선택' });
+
+    fireEvent.click(purchaseButton);
+
+    expect(screen.getByRole('alert')).toHaveTextContent('사이즈를 선택해 주세요.');
+    expect(sizeButton).toHaveFocus();
+
+    fireEvent.click(sizeButton);
+    fireEvent.click(purchaseButton);
+
+    expect(screen.getByRole('alert')).toHaveTextContent('색상을 선택해 주세요.');
+    expect(colorButton).toHaveFocus();
+    expect(push).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem(PRODUCT_INTENT_STORAGE_KEY)).toBeNull();
+  });
+
+  test('omits option validation for a guest purchasing an optionless product', () => {
+    mockUser = null;
+    render(<ProductDetailClient product={{ ...product, sizes: [], colors: [] }} />);
+
+    fireEvent.click(screen.getByRole('button', { name: '바로구매' }));
+
+    expect(push).toHaveBeenCalledWith(
+      `/auth/login?redirect=${encodeURIComponent('/products/product-1?resumeIntent=1')}`,
+    );
+  });
+
   test.each([
     ['cart', '장바구니'],
     ['buy', '바로구매'],
@@ -396,6 +572,7 @@ describe('ProductDetailClient login intent', () => {
     expect(JSON.parse(sessionStorage.getItem(PRODUCT_INTENT_STORAGE_KEY) || '{}')).toMatchObject({
       action,
       productId: 'product-1',
+      productName: product.name,
       pathname: '/products/product-1',
       size: '13호',
       color: 'white gold',

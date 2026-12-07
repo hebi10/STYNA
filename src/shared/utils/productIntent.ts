@@ -7,6 +7,7 @@ export type ProductIntentAction = 'cart' | 'buy' | 'wishlist';
 export interface ProductIntentDraft {
   action: ProductIntentAction;
   productId: string;
+  productName?: string;
   pathname: string;
   size: string;
   color: string;
@@ -35,6 +36,7 @@ function isProductIntent(value: unknown): value is ProductIntent {
     && ['cart', 'buy', 'wishlist'].includes(candidate.action ?? '')
     && typeof candidate.productId === 'string'
     && candidate.productId.trim().length > 0
+    && (candidate.productName === undefined || typeof candidate.productName === 'string')
     && typeof candidate.pathname === 'string'
     && candidate.pathname.startsWith('/')
     && !candidate.pathname.startsWith('//')
@@ -70,21 +72,9 @@ export function saveProductIntent(
   }
 }
 
-export function consumeProductIntent(
-  storage: ProductIntentStorage,
-  nowMs = Date.now(),
-): ProductIntentResult {
-  let rawValue: string | null;
-
-  try {
-    rawValue = storage.getItem(PRODUCT_INTENT_STORAGE_KEY);
-    if (rawValue === null) {
-      return { ok: false, reason: 'missing' };
-    }
-
-    storage.removeItem(PRODUCT_INTENT_STORAGE_KEY);
-  } catch {
-    return { ok: false, reason: 'invalid' };
+function parseProductIntent(rawValue: string | null, nowMs: number): ProductIntentResult {
+  if (rawValue === null) {
+    return { ok: false, reason: 'missing' };
   }
 
   let parsed: unknown;
@@ -104,4 +94,30 @@ export function consumeProductIntent(
   }
 
   return { ok: true, intent: parsed };
+}
+
+export function peekProductIntent(
+  storage: Pick<ProductIntentStorage, 'getItem'>,
+  nowMs = Date.now(),
+): ProductIntentResult {
+  try {
+    return parseProductIntent(storage.getItem(PRODUCT_INTENT_STORAGE_KEY), nowMs);
+  } catch {
+    return { ok: false, reason: 'invalid' };
+  }
+}
+
+export function consumeProductIntent(
+  storage: ProductIntentStorage,
+  nowMs = Date.now(),
+): ProductIntentResult {
+  try {
+    const rawValue = storage.getItem(PRODUCT_INTENT_STORAGE_KEY);
+    if (rawValue !== null) {
+      storage.removeItem(PRODUCT_INTENT_STORAGE_KEY);
+    }
+    return parseProductIntent(rawValue, nowMs);
+  } catch {
+    return { ok: false, reason: 'invalid' };
+  }
 }

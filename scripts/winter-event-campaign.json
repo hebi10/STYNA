@@ -1,0 +1,49 @@
+{
+  "version": "winter-edit-202612",
+  "events": [
+    {
+      "id": "event-2026-12-winter-layering",
+      "title": "겨울 레이어링 기획전",
+      "description": "써멀 톱, 메리노 터틀넥, 케이블 니트로 두께가 다른 세 겹을 골라보세요.",
+      "editorial": "실내에서는 메리노 터틀넥 하나로 가볍게 시작하고, 야외에서는 써멀 톱과 케이블 니트를 겹쳐 보세요. 밝은 크림색 니트와 짙은 블루를 조합하면 겹마다 소재의 차이가 드러납니다.",
+      "startDate": "2026-12-07T00:00:00+09:00",
+      "endDate": "2026-12-27T23:59:59+09:00",
+      "bannerImage": "/style-now/winter/style-now-winter-feature-01-v2.webp",
+      "thumbnailImage": "/style-now/winter/style-now-winter-product-05.webp",
+      "featuredProductIds": ["style-now-winter-20", "style-now-winter-07", "style-now-winter-05"]
+    },
+    {
+      "id": "event-2026-12-city-outerwear",
+      "title": "한겨울 도시 아우터",
+      "description": "울 코트와 다운 재킷을 비교하고, 출근길과 주말에 입을 아우터를 찾아보세요.",
+      "editorial": "정돈된 출근복에는 차콜 더블 울 코트를, 야외에 오래 머무는 날에는 롱 구스다운 패딩을 골라보세요. 대중교통으로 자주 이동한다면 허리선까지 오는 숏 푸퍼도 비교해 보세요.",
+      "startDate": "2026-12-07T00:00:00+09:00",
+      "endDate": "2027-01-03T23:59:59+09:00",
+      "bannerImage": "/style-now/winter/style-now-winter-category-v2.webp",
+      "thumbnailImage": "/style-now/winter/style-now-winter-product-01.webp",
+      "featuredProductIds": ["style-now-winter-03", "style-now-winter-01", "style-now-winter-02", "style-now-winter-04"]
+    },
+    {
+      "id": "event-2026-12-winter-walk",
+      "title": "겨울 산책을 위한 부츠",
+      "description": "퍼 라이닝 부츠와 레더 첼시부츠를 기모 팬츠에 맞춰보세요.",
+      "editorial": "토프 그레이 부츠는 차콜 팬츠에 부드럽게 이어지고, 검은 첼시부츠는 다크 데님과 잘 어울립니다. 안감과 발목 높이, 밑창 형태를 각각 비교해 자주 입는 팬츠에 맞는 한 켤레를 찾아보세요.",
+      "startDate": "2026-12-07T00:00:00+09:00",
+      "endDate": "2027-01-10T23:59:59+09:00",
+      "bannerImage": "/style-now/winter/style-now-winter-product-12.webp",
+      "thumbnailImage": "/style-now/winter/style-now-winter-product-11.webp",
+      "featuredProductIds": ["style-now-winter-11", "style-now-winter-12", "style-now-winter-08", "style-now-winter-09"]
+    },
+    {
+      "id": "event-2026-12-winter-bag",
+      "title": "연말 데일리 백 기획전",
+      "description": "넉넉한 패딩 토트백과 가볍게 들기 좋은 퍼 미니백을 한곳에서 만나보세요.",
+      "editorial": "여분의 머플러와 텀블러를 챙기는 날에는 실버 패딩 토트백을, 소지품을 가볍게 챙기는 저녁 약속에는 크림 퍼 미니백을 골라보세요. 어두운 코트 위에서 소재와 색이 어떻게 보이는지도 살펴보세요.",
+      "startDate": "2026-12-07T00:00:00+09:00",
+      "endDate": "2027-01-03T23:59:59+09:00",
+      "bannerImage": "/style-now/winter/style-now-winter-feature-02-v2.webp",
+      "thumbnailImage": "/style-now/winter/style-now-winter-product-16.webp",
+      "featuredProductIds": ["style-now-winter-16", "style-now-winter-17", "style-now-winter-13", "style-now-winter-15"]
+    }
+  ]
+}

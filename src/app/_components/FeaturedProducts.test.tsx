@@ -85,7 +85,7 @@ describe('FeaturedProducts', () => {
       .toHaveAttribute('href', '/products/featured-1');
   });
 
-  test('shows a configurable mood image alongside at most three curated product links', () => {
+  test('shows the WebP mood image alongside at most three curated product links', () => {
     jest.mocked(useQuery).mockReturnValue({
       isLoading: false,
       data: {
@@ -107,10 +107,31 @@ describe('FeaturedProducts', () => {
 
     render(<FeaturedProducts />);
 
-    expect(screen.getByRole('img', { name: 'STYNA SELECT 무드 이미지' }))
-      .toHaveAttribute('src', expect.stringContaining('featured-products-editorial.png'));
+    const image = screen.getByRole('img', { name: 'STYNA SELECT 무드 이미지' });
+    expect(decodeURIComponent(image.getAttribute('src') ?? '')).toContain('/images/featured-products-editorial.webp');
     expect(screen.getAllByRole('link', { name: /상품 보기$/ })).toHaveLength(3);
     expect(screen.queryByText('노출하면 안 되는 선택')).not.toBeInTheDocument();
+  });
+
+  test.each([
+    [undefined, '/images/featured-products-editorial.webp'],
+    ['/images/featured-products-editorial.png', '/images/featured-products-editorial.webp'],
+    ['/style-now/spring/style-now-spring-main.webp', '/style-now/spring/style-now-spring-main.webp'],
+  ])('resolves the configured mood image %s', (heroImage, expectedImage) => {
+    jest.mocked(useQuery).mockReturnValue({
+      isLoading: false,
+      data: {
+        config: { title: 'STYNA SELECT', heroImage, isActive: true },
+        products: [
+          { id: 'select-1', name: '첫 번째 선택', brand: 'STYNA', price: 39000, images: [], stock: 2 },
+        ],
+      },
+    } as never);
+
+    render(<FeaturedProducts />);
+
+    const image = screen.getByRole('img', { name: 'STYNA SELECT 무드 이미지' });
+    expect(decodeURIComponent(image.getAttribute('src') ?? '')).toContain(expectedImage);
   });
 
   test('keeps only the full collection action at the top of the product panel', () => {

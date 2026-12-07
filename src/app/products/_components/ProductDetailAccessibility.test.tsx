@@ -177,7 +177,7 @@ describe('ProductDetailClient accessibility', () => {
 
     fireEvent.click(screen.getByRole('button', { name: '장바구니' }));
 
-    expect(screen.getByRole('alert')).toHaveTextContent('사이즈를 선택해주세요.');
+    expect(screen.getByRole('alert')).toHaveTextContent('사이즈를 선택해 주세요.');
     expect(window.alert).not.toHaveBeenCalled();
   });
 });

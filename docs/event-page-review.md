@@ -1,5 +1,12 @@
 # 이벤트 페이지 리뷰 문서
 
+## 겨울 기획전 콘텐츠
+
+- `scripts/winter-event-campaign.json`에 겨울 레이어링, 도시 아우터, 겨울 부츠, 연말 데일리 백 기획전 4개를 정의했다. 2026년 12월 7일 시작하며 종료일과 상품 구성을 기획전별로 관리한다.
+- `npm run events:winter:validate`로 기간·이미지·상품 연결을 검증한다. 활성 겨울 상품이 준비된 로컬 Firestore에서 `FIRESTORE_EMULATOR_HOST`와 `WINTER_EVENT_EMULATOR_PROJECT_ID`를 설정하고 `npm run events:winter:seed-emulator`를 실행하면 목록과 상세로 확인할 수 있다.
+- 기획전의 연결 상품과 기존 스타일나우 이미지를 재사용한다. 별도 쿠폰·적립금 보상 없이 상품별 가격과 재고를 상세에서 확인하는 탐색형 콘텐츠다.
+- 운영에서는 `node scripts/winter-event-campaign.js preflight --project=hebimall`로 기존 문서와의 충돌·운영 자산을 확인한다. 화면 배포 뒤 `publish --project=hebimall`로 위 명령의 동작을 바꾸면 새 문서만 한 트랜잭션에서 공개한다.
+
 ## 대상 파일
 - `src/app/events/page.tsx`
 - `src/app/events/page.module.css`

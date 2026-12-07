@@ -8,9 +8,29 @@ import useInput from "@/shared/hooks/useInput";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/authProvider";
+import { peekProductIntent } from "@/shared/utils/productIntent";
 import { getSafeRedirectTarget } from "@/shared/utils/safeRedirect";
 
 type DemoLoginRole = "user" | "admin";
+
+function getProductLoginContext(redirectTarget: string) {
+  const target = new URL(redirectTarget, window.location.origin);
+  if (target.searchParams.get("resumeIntent") !== "1") {
+    return null;
+  }
+
+  try {
+    const result = peekProductIntent(window.sessionStorage);
+    if (!result.ok || result.intent.pathname !== target.pathname) {
+      return null;
+    }
+
+    const { action, productName } = result.intent;
+    return action !== "wishlist" && productName?.trim() ? { action, productName } : null;
+  } catch {
+    return null;
+  }
+}
 
 export default function LoginPage() {
   const router = useRouter();
@@ -27,6 +47,7 @@ export default function LoginPage() {
     );
   });
   const postLoginTargetRef = useRef(redirectTarget);
+  const [productContext, setProductContext] = useState<ReturnType<typeof getProductLoginContext>>(null);
   const [values, onChange] = useInput({
     id: "",
     password: "",
@@ -56,6 +77,7 @@ export default function LoginPage() {
       window.location.origin,
     );
     setRedirectTarget(safeTarget);
+    setProductContext(getProductLoginContext(safeTarget));
     postLoginTargetRef.current = safeTarget;
   }, []);
 
@@ -108,7 +130,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className={styles.page} data-auth-page="login">
+    <div className={styles.page} data-auth-page="login">
       {isTransitioning && (
         <div className={styles.transitionOverlay} role="status" aria-live="polite">
           <span className={styles.transitionSpinner} aria-hidden="true" />
@@ -118,56 +140,22 @@ export default function LoginPage() {
       )}
 
       <section className={styles.authLayout} aria-labelledby="login-title">
-        <div className={styles.brandPanel}>
-          <div>
-            <p className={styles.eyebrow}>STYNA / PORTFOLIO PROJECT</p>
-            <h1 className={styles.heroTitle}>
-              쇼핑 경험부터
-              <br />
-              운영 구조까지.
-            </h1>
-            <p className={styles.heroDescription}>
-              상품 탐색, 장바구니, 주문 흐름과 관리자 운영 구조를 직접 확인할 수
-              있는 포트폴리오용 패션 커머스 프로젝트입니다.
-            </p>
-          </div>
-
-          <ul className={styles.featureList} aria-label="포트폴리오 핵심 영역">
-            <li>
-              <span className={styles.featureIndex}>01</span>
-              <div>
-                <strong>SHOPPING</strong>
-                <p>상품 탐색 · 장바구니 · 주문 흐름</p>
-              </div>
-            </li>
-            <li>
-              <span className={styles.featureIndex}>02</span>
-              <div>
-                <strong>ORDER</strong>
-                <p>체크아웃 · 주문내역 · 상태 확인</p>
-              </div>
-            </li>
-            <li>
-              <span className={styles.featureIndex}>03</span>
-              <div>
-                <strong>ADMIN</strong>
-                <p>관리자 화면 · 운영 구조 확인</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-
         <div className={styles.formPanel}>
           <div className={styles.formInner}>
             <header className={styles.formHeader}>
-              <p className={styles.formEyebrow}>LOGIN</p>
-              <h2 id="login-title" className={styles.formTitle}>
+              <h1 id="login-title" className={styles.formTitle}>
                 계정으로 로그인
-              </h2>
-              <p className={styles.formDescription}>
-                기존 계정으로 로그인하거나 체험 모드로 서비스를 바로 둘러볼 수
-                있습니다.
-              </p>
+              </h1>
+              {productContext && (
+                <div className={styles.productContext}>
+                  <strong>{productContext.productName}</strong>
+                  <p>
+                    {productContext.action === "buy"
+                      ? "로그인 후 선택한 옵션으로 데모 주문을 계속합니다."
+                      : "로그인 후 선택한 옵션을 장바구니에 담습니다."}
+                  </p>
+                </div>
+              )}
             </header>
 
             <form className={styles.form} onSubmit={handleSubmit}>
@@ -236,14 +224,9 @@ export default function LoginPage() {
                 aria-labelledby="demo-login-title"
               >
                 <div className={styles.demoHeader}>
-                  <p className={styles.demoEyebrow}>PORTFOLIO DEMO</p>
-                  <h3 id="demo-login-title" className={styles.demoTitle}>
+                  <h2 id="demo-login-title" className={styles.demoTitle}>
                     체험 모드로 바로 둘러보기
-                  </h3>
-                  <p className={styles.demoDescription}>
-                    별도 계정 입력 없이 일반 쇼핑 흐름과 관리자 화면을 확인할 수
-                    있습니다.
-                  </p>
+                  </h2>
                 </div>
 
                 <div className={styles.demoActions}>
@@ -255,7 +238,6 @@ export default function LoginPage() {
                     aria-label="일반 사용자 체험"
                     aria-busy={activeDemoRole === "user"}
                   >
-                    <span className={styles.demoIndex}>01</span>
                     <span className={styles.demoButtonContent}>
                       <strong>
                         {activeDemoRole === "user"
@@ -263,9 +245,6 @@ export default function LoginPage() {
                           : "일반 사용자 체험"}
                       </strong>
                       <span>상품 탐색 · 장바구니 · 주문 흐름</span>
-                    </span>
-                    <span className={styles.demoArrow} aria-hidden="true">
-                      →
                     </span>
                   </button>
 
@@ -277,7 +256,6 @@ export default function LoginPage() {
                     aria-label="관리자 페이지 체험"
                     aria-busy={activeDemoRole === "admin"}
                   >
-                    <span className={styles.demoIndex}>02</span>
                     <span className={styles.demoButtonContent}>
                       <strong>
                         {activeDemoRole === "admin"
@@ -285,9 +263,6 @@ export default function LoginPage() {
                           : "관리자 페이지 체험"}
                       </strong>
                       <span>조회 전용 · 운영 데이터 변경 없음</span>
-                    </span>
-                    <span className={styles.demoArrow} aria-hidden="true">
-                      →
                     </span>
                   </button>
                 </div>
@@ -307,7 +282,33 @@ export default function LoginPage() {
             </div>
           </div>
         </div>
+
+        <div className={styles.brandPanel}>
+          <div>
+            <p className={styles.heroTitle}>
+              쇼핑 경험부터<br />운영 구조까지.
+            </p>
+            <p className={styles.heroDescription}>
+              STYNA는 상품 탐색, 데모 주문, 관리자 화면을 체험하는 포트폴리오용 패션 커머스 프로젝트입니다.
+            </p>
+          </div>
+
+          <ul className={styles.featureList} aria-label="포트폴리오 핵심 영역">
+            <li>
+              <strong>쇼핑</strong>
+              <p>상품 탐색 · 장바구니</p>
+            </li>
+            <li>
+              <strong>주문</strong>
+              <p>체크아웃 · 주문내역 · 상태 확인</p>
+            </li>
+            <li>
+              <strong>관리자</strong>
+              <p>관리자 화면 · 운영 구조 확인</p>
+            </li>
+          </ul>
+        </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -1,0 +1,292 @@
+{
+  "style-now-autumn-11": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-11",
+    "hero": {
+      "title": "페니 로퍼",
+      "alt": "옥스블러드 상품의 계절 스타일 착용 연출"
+    },
+    "chapters": {
+      "wear": {
+        "title": "발목 아래 낮게 놓이는 로퍼",
+        "alt": "발목 아래 낮게 놓이는 로퍼이 보이는 착용컷",
+        "description": "착용했을 때 발목 아래 낮게 놓이는 로퍼를 확인할 수 있습니다."
+      },
+      "angle": {
+        "title": "다른 각도에서 본 상품",
+        "alt": "한 켤레를 계단형 우드 블록에 45도로 배치",
+        "description": "한 켤레를 계단형 우드 블록에 45도로 배치에서 전체 형태와 옥스블러드 색상이 드러납니다."
+      },
+      "construction": {
+        "title": "앞면 페니 스트랩과 둥근 앞코",
+        "alt": "앞면 페니 스트랩과 둥근 앞코 확대",
+        "description": "앞면 페니 스트랩과 둥근 앞코가 가까이에서 보입니다."
+      },
+      "texture": {
+        "title": "옥스블러드 가죽과 가장자리 박음선",
+        "alt": "옥스블러드 가죽과 가장자리 박음선 확대",
+        "description": "옥스블러드 가죽과 가장자리 박음선을 가까이에서 확인할 수 있습니다."
+      }
+    }
+  },
+  "style-now-autumn-12": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-12",
+    "hero": {
+      "title": "스웨이드 앵클부츠",
+      "alt": "토프 브라운 상품의 계절 스타일 착용 연출"
+    },
+    "chapters": {
+      "wear": {
+        "title": "발목을 감싸는 스웨이드 부츠",
+        "alt": "발목을 감싸는 스웨이드 부츠이 보이는 착용컷",
+        "description": "착용했을 때 발목을 감싸는 스웨이드 부츠를 확인할 수 있습니다."
+      },
+      "angle": {
+        "title": "다른 각도에서 본 상품",
+        "alt": "옆선과 앞코가 함께 보이는 낮은 3/4 각도",
+        "description": "옆선과 앞코가 함께 보이는 낮은 3/4 각도에서 전체 형태와 토프 브라운 색상이 드러납니다."
+      },
+      "construction": {
+        "title": "옆면 지퍼와 낮은 블록 굽",
+        "alt": "옆면 지퍼와 낮은 블록 굽 확대",
+        "description": "옆면 지퍼와 낮은 블록 굽이 가까이에서 보입니다."
+      },
+      "texture": {
+        "title": "토프 스웨이드의 가는 기모",
+        "alt": "토프 스웨이드의 가는 기모 확대",
+        "description": "토프 스웨이드의 가는 기모를 가까이에서 확인할 수 있습니다."
+      }
+    }
+  },
+  "style-now-autumn-13": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-13",
+    "hero": {
+      "title": "버건디 숄더백",
+      "alt": "버건디 상품의 계절 스타일 착용 연출"
+    },
+    "chapters": {
+      "wear": {
+        "title": "어깨 아래 놓이는 버건디 백",
+        "alt": "어깨 아래 놓이는 버건디 백이 보이는 착용컷",
+        "description": "착용했을 때 어깨 아래 놓이는 버건디 백을 확인할 수 있습니다."
+      },
+      "angle": {
+        "title": "다른 각도에서 본 상품",
+        "alt": "앞면과 옆면 폭이 보이는 3/4 제품컷",
+        "description": "앞면과 옆면 폭이 보이는 3/4 제품컷에서 전체 형태와 버건디 색상이 드러납니다."
+      },
+      "construction": {
+        "title": "앞면의 브러시드 골드 잠금",
+        "alt": "앞면의 브러시드 골드 잠금 확대",
+        "description": "앞면의 브러시드 골드 잠금이 가까이에서 보입니다."
+      },
+      "texture": {
+        "title": "버건디 가죽의 고운 입자",
+        "alt": "버건디 가죽의 고운 입자 확대",
+        "description": "버건디 가죽의 고운 입자를 가까이에서 확인할 수 있습니다."
+      }
+    }
+  },
+  "style-now-autumn-14": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-14",
+    "hero": {
+      "title": "캔버스 헬멧백",
+      "alt": "다크 올리브 상품의 계절 스타일 착용 연출"
+    },
+    "chapters": {
+      "wear": {
+        "title": "몸 옆에서 보는 가방의 너비",
+        "alt": "몸 옆에서 보는 가방의 너비이 보이는 착용컷",
+        "description": "착용했을 때 몸 옆에서 보는 가방의 너비를 확인할 수 있습니다."
+      },
+      "angle": {
+        "title": "다른 각도에서 본 상품",
+        "alt": "포켓 구조가 보이는 정면 제품컷",
+        "description": "포켓 구조가 보이는 정면 제품컷에서 전체 형태와 다크 올리브 색상이 드러납니다."
+      },
+      "construction": {
+        "title": "넓은 앞 포켓 두 개와 짧은 스트랩",
+        "alt": "넓은 앞 포켓 두 개와 짧은 스트랩 확대",
+        "description": "넓은 앞 포켓 두 개와 짧은 스트랩이 가까이에서 보입니다."
+      },
+      "texture": {
+        "title": "올리브 캔버스와 포켓 박음선",
+        "alt": "올리브 캔버스와 포켓 박음선 확대",
+        "description": "올리브 캔버스와 포켓 박음선을 가까이에서 확인할 수 있습니다."
+      }
+    }
+  },
+  "style-now-autumn-15": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-15",
+    "hero": {
+      "title": "퀼팅 베스트",
+      "alt": "다크 카키 상품의 계절 스타일 착용 연출"
+    },
+    "chapters": {
+      "wear": {
+        "title": "셔츠 위에 겹쳐 입은 베스트",
+        "alt": "셔츠 위에 겹쳐 입은 베스트이 보이는 착용컷",
+        "description": "착용했을 때 셔츠 위에 겹쳐 입은 베스트를 확인할 수 있습니다."
+      },
+      "angle": {
+        "title": "다른 각도에서 본 상품",
+        "alt": "플란넬 셔츠 위 레이어드 정면 마네킹",
+        "description": "플란넬 셔츠 위 레이어드 정면 마네킹에서 전체 형태와 다크 카키 색상이 드러납니다."
+      },
+      "construction": {
+        "title": "브이넥 둘레와 다이아몬드 퀼팅",
+        "alt": "브이넥 둘레와 다이아몬드 퀼팅 확대",
+        "description": "브이넥 둘레와 다이아몬드 퀼팅이 가까이에서 보입니다."
+      },
+      "texture": {
+        "title": "카키 나일론 표면과 퀼팅 봉제",
+        "alt": "카키 나일론 표면과 퀼팅 봉제 확대",
+        "description": "카키 나일론 표면과 퀼팅 봉제를 가까이에서 확인할 수 있습니다."
+      }
+    }
+  },
+  "style-now-autumn-16": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-16",
+    "hero": {
+      "title": "코듀로이 팬츠",
+      "alt": "번트 오렌지 상품의 계절 스타일 착용 연출"
+    },
+    "chapters": {
+      "wear": {
+        "title": "세미 와이드 핏과 밑단 길이",
+        "alt": "세미 와이드 핏과 밑단 길이이 보이는 착용컷",
+        "description": "착용했을 때 세미 와이드 핏과 밑단 길이를 확인할 수 있습니다."
+      },
+      "angle": {
+        "title": "다른 각도에서 본 상품",
+        "alt": "골 방향이 보이는 비스듬한 플랫레이",
+        "description": "골 방향이 보이는 비스듬한 플랫레이에서 전체 형태와 번트 오렌지 색상이 드러납니다."
+      },
+      "construction": {
+        "title": "뒤쪽 허리선과 패치 포켓",
+        "alt": "뒤쪽 허리선과 패치 포켓 확대",
+        "description": "뒤쪽 허리선과 패치 포켓이 가까이에서 보입니다."
+      },
+      "texture": {
+        "title": "코듀로이의 세로 골과 밑단 마감",
+        "alt": "코듀로이의 세로 골과 밑단 마감 확대",
+        "description": "코듀로이의 세로 골과 밑단 마감을 가까이에서 확인할 수 있습니다."
+      }
+    }
+  },
+  "style-now-autumn-17": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-17",
+    "hero": {
+      "title": "니트 폴로",
+      "alt": "포레스트 그린 상품의 계절 스타일 착용 연출"
+    },
+    "chapters": {
+      "wear": {
+        "title": "몸판에서 소매로 흐르는 실루엣",
+        "alt": "몸판에서 소매로 흐르는 실루엣이 보이는 착용컷",
+        "description": "착용했을 때 몸판에서 소매로 흐르는 실루엣을 확인할 수 있습니다."
+      },
+      "angle": {
+        "title": "다른 각도에서 본 상품",
+        "alt": "칼라와 단추가 보이는 접힌 탑뷰",
+        "description": "칼라와 단추가 보이는 접힌 탑뷰에서 전체 형태와 포레스트 그린 색상이 드러납니다."
+      },
+      "construction": {
+        "title": "니트 칼라와 짧은 단추 여밈",
+        "alt": "니트 칼라와 짧은 단추 여밈 확대",
+        "description": "니트 칼라와 짧은 단추 여밈이 가까이에서 보입니다."
+      },
+      "texture": {
+        "title": "포레스트 그린 니트와 골지 소맷단",
+        "alt": "포레스트 그린 니트와 골지 소맷단 확대",
+        "description": "포레스트 그린 니트와 골지 소맷단을 가까이에서 확인할 수 있습니다."
+      }
+    }
+  },
+  "style-now-autumn-18": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-18",
+    "hero": {
+      "title": "울 베레",
+      "alt": "버건디 상품의 계절 스타일 착용 연출"
+    },
+    "chapters": {
+      "wear": {
+        "title": "머리에 얹었을 때 둥근 크라운",
+        "alt": "머리에 얹었을 때 둥근 크라운이 보이는 착용컷",
+        "description": "착용했을 때 머리에 얹었을 때 둥근 크라운을 확인할 수 있습니다."
+      },
+      "angle": {
+        "title": "다른 각도에서 본 상품",
+        "alt": "형태와 안쪽 밴드가 보이는 3/4 상단각",
+        "description": "형태와 안쪽 밴드가 보이는 3/4 상단각에서 전체 형태와 버건디 색상이 드러납니다."
+      },
+      "construction": {
+        "title": "크라운 위에 놓인 작은 꼭지",
+        "alt": "크라운 위에 놓인 작은 꼭지 확대",
+        "description": "크라운 위에 놓인 작은 꼭지가 가까이에서 보입니다."
+      },
+      "texture": {
+        "title": "버건디 펠트 울의 촘촘한 표면",
+        "alt": "버건디 펠트 울의 촘촘한 표면 확대",
+        "description": "버건디 펠트 울의 촘촘한 표면을 가까이에서 확인할 수 있습니다."
+      }
+    }
+  },
+  "style-now-autumn-19": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-19",
+    "hero": {
+      "title": "레더 글러브",
+      "alt": "코냑 브라운 상품의 계절 스타일 착용 연출"
+    },
+    "chapters": {
+      "wear": {
+        "title": "손목 가까이 끝나는 가죽 장갑",
+        "alt": "손목 가까이 끝나는 가죽 장갑이 보이는 착용컷",
+        "description": "착용했을 때 손목 가까이 끝나는 가죽 장갑을 확인할 수 있습니다."
+      },
+      "angle": {
+        "title": "다른 각도에서 본 상품",
+        "alt": "두 장갑을 살짝 겹친 탑뷰",
+        "description": "두 장갑을 살짝 겹친 탑뷰에서 전체 형태와 코냑 브라운 색상이 드러납니다."
+      },
+      "construction": {
+        "title": "손등을 가르는 세 줄 박음선",
+        "alt": "손등을 가르는 세 줄 박음선 확대",
+        "description": "손등을 가르는 세 줄 박음선이 가까이에서 보입니다."
+      },
+      "texture": {
+        "title": "코냑 양가죽의 결과 커프 마감",
+        "alt": "코냑 양가죽의 결과 커프 마감 확대",
+        "description": "코냑 양가죽의 결과 커프 마감을 가까이에서 확인할 수 있습니다."
+      }
+    }
+  },
+  "style-now-autumn-20": {
+    "basePath": "/products/editorial/catalog-v1/style-now-autumn-20",
+    "hero": {
+      "title": "체크 울 머플러",
+      "alt": "카멜, 네이비, 버건디 체크 상품의 계절 스타일 착용 연출"
+    },
+    "chapters": {
+      "wear": {
+        "title": "목에 둘렀을 때 이어지는 체크",
+        "alt": "목에 둘렀을 때 이어지는 체크이 보이는 착용컷",
+        "description": "착용했을 때 목에 둘렀을 때 이어지는 체크를 확인할 수 있습니다."
+      },
+      "angle": {
+        "title": "다른 각도에서 본 상품",
+        "alt": "느슨하게 접어 체크가 연속되는 탑뷰",
+        "description": "느슨하게 접어 체크가 연속되는 탑뷰에서 전체 형태와 카멜, 네이비, 버건디 체크 색상이 드러납니다."
+      },
+      "construction": {
+        "title": "끝단의 짧은 프린지와 타탄 패턴",
+        "alt": "끝단의 짧은 프린지와 타탄 패턴 확대",
+        "description": "끝단의 짧은 프린지와 타탄 패턴이 가까이에서 보입니다."
+      },
+      "texture": {
+        "title": "체크 원단과 브러시드 울 표면",
+        "alt": "체크 원단과 브러시드 울 표면 확대",
+        "description": "체크 원단과 브러시드 울 표면을 가까이에서 확인할 수 있습니다."
+      }
+    }
+  }
+}

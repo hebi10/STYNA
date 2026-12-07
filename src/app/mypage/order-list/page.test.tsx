@@ -57,7 +57,7 @@ describe('OrderListPage cancellation refresh', () => {
         status: 'pending',
         finalAmount: 12000,
         discountAmount: 0,
-        createdAt: new Date('2026-07-21T00:00:00.000Z'),
+        createdAt: new Date(),
         products: [],
       }],
       isLoading: false,

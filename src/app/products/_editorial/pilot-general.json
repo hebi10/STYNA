@@ -1,0 +1,147 @@
+{
+  "cool-touch-oversized-shirt": {
+    "basePath": "/products/editorial/catalog-v1/cool-touch-oversized-shirt",
+    "hero": {
+      "title": "도심의 라이트 블루 셔츠",
+      "alt": "라이트 블루 반팔 셔츠를 여유 있게 입은 도심 착용 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "어깨와 소매에 남는 여유",
+        "alt": "라이트 블루 셔츠의 어깨와 넉넉한 소매 착용 모습",
+        "description": "어깨선이 내려오고 팔을 따라 소매가 넓게 떨어집니다."
+      },
+      "angle": {
+        "title": "정면에서 보는 셔츠의 비율",
+        "alt": "단추와 가슴 포켓이 보이는 셔츠 정면",
+        "description": "옷걸이에 걸었을 때의 몸판 너비와 둥근 밑단을 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "칼라와 가슴 포켓",
+        "alt": "뾰족한 칼라와 가슴 포켓, 앞단추 확대",
+        "description": "뾰족한 칼라 아래로 단추가 이어지고, 가슴 한쪽에는 사각 포켓이 놓입니다."
+      },
+      "texture": {
+        "title": "매끈한 표면과 소매 끝",
+        "alt": "라이트 블루 원단과 소매 끝 봉제선 확대",
+        "description": "소매 끝을 따라 촘촘히 이어지는 봉제선과 원단의 잔잔한 결을 볼 수 있습니다."
+      }
+    }
+  },
+  "light-zip-up-jacket": {
+    "basePath": "/products/editorial/catalog-v1/light-zip-up-jacket",
+    "hero": {
+      "title": "도심에서 걸치는 카키 집업",
+      "alt": "카키 집업 재킷을 입고 석재 건물 앞을 걷는 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "허리선에서 모이는 재킷 밑단",
+        "alt": "스튜디오에서 카키 재킷을 입은 사선 모습",
+        "description": "몸판은 허리 부근에서 모이고, 소매 끝에는 가벼운 주름이 잡힙니다."
+      },
+      "angle": {
+        "title": "정면에서 보는 집업 재킷",
+        "alt": "옷걸이에 걸린 재킷의 칼라와 밑단",
+        "description": "칼라에서 밑단까지 이어지는 지퍼와 재킷의 폭이 드러납니다."
+      },
+      "construction": {
+        "title": "세워지는 칼라와 지퍼",
+        "alt": "카키 재킷의 스탠드 칼라와 앞 지퍼",
+        "description": "목선을 따라 선 칼라와 몸판 가운데를 닫는 지퍼를 볼 수 있습니다."
+      },
+      "texture": {
+        "title": "소매 끝 주름과 카키 원단",
+        "alt": "카키 소매 끝 셔링과 원단 표면 확대",
+        "description": "소매 끝에 모인 촘촘한 주름과 빛이 닿는 원단 표면을 가까이에서 볼 수 있습니다."
+      }
+    }
+  },
+  "washed-wide-denim-pants": {
+    "basePath": "/products/editorial/catalog-v1/washed-wide-denim-pants",
+    "hero": {
+      "title": "차분하게 워싱한 와이드 데님",
+      "alt": "도심 석재 계단 앞에서 미디엄 블루 데님을 입은 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "밑단까지 이어지는 와이드 핏",
+        "alt": "스튜디오에서 와이드 데님을 입어 밑단을 보여주는 모습",
+        "description": "허리 아래에서 밑단까지 곧고 넓게 떨어지는 실루엣을 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "허리부터 밑단까지 정면으로",
+        "alt": "허리부터 밑단까지 보이는 데님 팬츠 정면 상품 사진",
+        "description": "허리 위치, 두 다리의 폭, 앞면에 퍼지는 워싱을 한눈에 볼 수 있습니다."
+      },
+      "construction": {
+        "title": "허리 단추와 앞 포켓",
+        "alt": "데님의 허리 단추와 벨트 고리, 포켓 확대",
+        "description": "허리 단추와 벨트 고리 아래로 둥글게 파인 앞 포켓이 이어집니다."
+      },
+      "texture": {
+        "title": "워싱과 밑단 봉제",
+        "alt": "넓은 데님 밑단의 세로 솔기와 밑단 봉제 확대",
+        "description": "옆선을 따라 이어지는 봉제와 단을 접어 마무리한 데님 밑단을 볼 수 있습니다."
+      }
+    }
+  },
+  "mesh-low-profile-sneakers": {
+    "basePath": "/products/editorial/catalog-v1/mesh-low-profile-sneakers",
+    "hero": {
+      "title": "도심 계단 위 메쉬 스니커즈",
+      "alt": "회색 바지와 메쉬 스니커즈를 신고 석재 계단을 오르는 발"
+    },
+    "chapters": {
+      "wear": {
+        "title": "발목 아래로 낮게 떨어지는 실루엣",
+        "alt": "회색 바지 아래에 크림색 스니커즈를 착용한 모습",
+        "description": "측면의 블루 배색과 낮은 입구가 발목 아래에서 함께 보입니다."
+      },
+      "angle": {
+        "title": "엇갈려 놓은 두 짝의 각도",
+        "alt": "스니커즈 두 짝을 비스듬히 놓은 상품컷",
+        "description": "앞코의 둥근 형태와 옆면의 블루 패널, 밑창 높이를 확인할 수 있습니다."
+      },
+      "construction": {
+        "title": "끈을 감싸는 갑피와 패널 이음",
+        "alt": "스니커즈 끈과 크림 메쉬, 블루 패널이 맞닿는 부분",
+        "description": "끈 아래의 메쉬와 둘레를 감싸는 밝은 패널의 접합선이 드러납니다."
+      },
+      "texture": {
+        "title": "크림 메쉬와 앞코 봉제",
+        "alt": "크림 메쉬의 촘촘한 망과 앞코 패널 확대",
+        "description": "메쉬의 짜임과 앞코를 두르는 봉제선을 가까이에서 볼 수 있습니다."
+      }
+    }
+  },
+  "utility-big-tote-bag": {
+    "basePath": "/products/editorial/catalog-v1/utility-big-tote-bag",
+    "hero": {
+      "title": "출근길에 드는 블랙 토트백",
+      "alt": "오피스 입구에서 검은 토트백을 어깨에 멘 모습"
+    },
+    "chapters": {
+      "wear": {
+        "title": "몸 옆에서 보는 가방의 폭",
+        "alt": "검정 토트백을 손으로 들어 옷차림에 맞춘 모습",
+        "description": "손에 들었을 때 몸 옆에 놓이는 가방의 폭과 두 손잡이의 길이를 볼 수 있습니다."
+      },
+      "angle": {
+        "title": "가방을 세워서 본 앞과 옆",
+        "alt": "가방을 세워 앞면과 옆면을 비스듬히 촬영한 상품컷",
+        "description": "가로로 넓은 몸체와 앞쪽 지퍼 포켓의 위치가 드러납니다."
+      },
+      "construction": {
+        "title": "손잡이와 몸판이 만나는 곳",
+        "alt": "검정 손잡이 끝과 몸판의 봉제부 확대",
+        "description": "길고 좁은 손잡이가 몸체에 이어지는 자리를 가까이에서 볼 수 있습니다."
+      },
+      "texture": {
+        "title": "블랙 원단과 지퍼 주변 마감",
+        "alt": "블랙 겉감의 표면과 앞 지퍼 포켓 봉제 확대",
+        "description": "겉감의 잔잔한 결, 지퍼 옆을 따라 이어지는 겉면 봉제선이 보입니다."
+      }
+    }
+  }
+}

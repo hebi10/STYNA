@@ -1,0 +1,160 @@
+.editorial {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.imageFrame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  background: var(--color-secondary);
+}
+
+.imageFrame > picture {
+  position: absolute;
+  inset: 0;
+}
+
+.image {
+  object-fit: contain;
+}
+
+.imageError {
+  margin: var(--spacing-md);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.story {
+  --story-ink: #141e30;
+  --story-muted: #3f4c5d;
+  --story-ice: #e8edf2;
+  --story-stone: #f2f0ec;
+  --story-inverse: #d9e3ee;
+  --chapter-gutter: clamp(1.125rem, 5vw, 3rem);
+  max-width: 46rem;
+  margin-inline: auto;
+  color: var(--story-ink);
+  word-break: keep-all;
+}
+
+.storyHero,
+.texture {
+  background: var(--story-ink);
+  color: var(--color-white);
+}
+
+.heroCopy {
+  padding: clamp(1.75rem, 7vw, 3.5rem) var(--chapter-gutter);
+  text-align: center;
+}
+
+.heroHeading {
+  max-width: 15ch;
+  margin: 0 auto;
+  font-size: clamp(1.625rem, 6.8vw, 2.125rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.chapterDescription {
+  margin: 0.625rem 0 0;
+  color: var(--story-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.65;
+}
+
+.heroNote,
+.texture .chapterDescription {
+  color: var(--story-inverse);
+}
+
+.heroNote {
+  margin: 0;
+  padding: 0.875rem var(--chapter-gutter);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.chapter {
+  padding: clamp(2rem, 8vw, 3.5rem) var(--chapter-gutter);
+}
+
+.wear {
+  background: var(--color-white);
+}
+
+.chapterCopy {
+  max-width: 34ch;
+  margin: 0 auto 1.25rem;
+  text-align: center;
+}
+
+.story .chapterHeading {
+  margin: 0;
+  font-size: clamp(1.25rem, 5.6vw, 1.625rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.chapter .imageFrame {
+  max-width: 32.5rem;
+  margin-inline: auto;
+}
+
+.angle {
+  background: var(--story-ice);
+}
+
+.angle .imageFrame {
+  max-width: 26rem;
+}
+
+.chapterDetails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+  max-width: 26rem;
+  margin: 1.25rem auto 0;
+}
+
+.chapterDetails dt {
+  margin-bottom: 0.25rem;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.chapterDetails dd {
+  margin: 0;
+  color: var(--story-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+.construction {
+  background: var(--story-stone);
+}
+
+.chapter.texture {
+  padding-inline: 0;
+  padding-block-end: 0;
+}
+
+.texture .chapterCopy {
+  padding-inline: var(--chapter-gutter);
+}
+
+.texture .imageFrame {
+  max-width: none;
+  aspect-ratio: 6 / 5;
+}
+
+.texture .image {
+  object-fit: cover;
+}
